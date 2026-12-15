@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import { site } from '../data/site';
 import { realisations } from '../data/gamme';
 const produits = (await getCollection('produits')).sort((a, b) => a.data.ordre - b.data.ordre);
+const apps = (await getCollection('applications')).sort((a, b) => a.data.ordre - b.data.ordre);
 const actus = (await getCollection('actualites')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 ---
 <Base>
@@ -41,7 +42,19 @@ const actus = (await getCollection('actualites')).sort((a, b) => +b.data.date - 
   <section class="alt" id="applications"><div class="wrap">
     <h2>Pour quels usages ?</h2>
     <div class="grille">
-      {site.applications.map((a) => (<div class="carte"><img src={a.image} alt={a.titre} loading="lazy" style="aspect-ratio:4/3;object-fit:cover" /><h3>{a.titre}</h3><p>{a.texte}</p><a href={`/devis/?usage=${encodeURIComponent(a.titre)}`}>Devis pour cet usage →</a></div>))}
+      {apps.map((a) => (<a class="carte" href={`/applications/${a.id}/`} style="text-decoration:none;color:inherit"><img src={a.data.image} alt={a.data.titre} loading="lazy" style="aspect-ratio:4/3;object-fit:cover" /><h3>{a.data.titre}</h3><p>{a.data.resume}</p><span style="color:var(--vert)">En savoir plus →</span></a>))}
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="encart">
+      <div>
+        <small style="font-weight:700;color:var(--vert);letter-spacing:.05em">COSMÉTIQUE · RÈGLEMENT PPWR</small>
+        <h2 style="margin-top:6px">Vos emballages cosmétiques complexes deviennent des palettes</h2>
+        <p>Le règlement européen PPWR impose des emballages recyclables. REPLACE démonte les emballages cosmétiques complexes et transforme leur plastique en palettes logistiques pour la cosmétique.</p>
+        <div class="actions"><a class="btn" href="/ppwr/">Comment REPLACE répond au PPWR</a><a class="btn sec" href="/catalogues/fiche-replace-ppwr-cosmetique.pdf" download>Fiche PDF</a></div>
+      </div>
+      <div><div class="chiffre">÷ 30</div><p>l'impact carbone de vos déchets cosmétiques, par rapport à l'incinération (ACV ISO 14040/14044).</p></div>
     </div>
   </div></section>
 

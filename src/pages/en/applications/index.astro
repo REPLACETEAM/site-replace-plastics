@@ -1,0 +1,19 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const apps = (await getCollection('applicationsEn')).sort((a, b) => a.data.ordre - b.data.ordre);
+---
+<Base titre="Applications" description="Agriculture, logistics, landscaping, signage: what REPLACE 100% recycled plastic profiles are used for." alt="/applications/" lang="en">
+  <section><div class="wrap">
+    <h1>What are they used for?</h1>
+    <p>Our 100% recycled composite profiles replace wood, metal and virgin plastic in many trades.</p>
+    <div class="grille">
+      {apps.map((a) => (
+        <a class="carte" href={`/en/applications/${a.id}/`} style="text-decoration:none;color:inherit">
+          <img src={a.data.image} alt={a.data.titre} loading="lazy" style="aspect-ratio:4/3;object-fit:cover" />
+          <h3>{a.data.titre}</h3><p>{a.data.resume}</p><span style="color:var(--vert)">Learn more →</span>
+        </a>
+      ))}
+    </div>
+  </div></section>
+</Base>

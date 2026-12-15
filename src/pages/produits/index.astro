@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 const produits = (await getCollection('produits')).sort((a, b) => a.data.ordre - b.data.ordre);
 ---
-<Base titre="Nos produits">
+<Base titre="Nos produits" alt="/en/products/">
   <section><div class="wrap">
     <h1>Nos produits</h1>
     <p>Tous nos profilés sont en composite circulaire 100 % recyclé, fabriqués en France. Formats et couleurs spécifiques sur demande.</p>

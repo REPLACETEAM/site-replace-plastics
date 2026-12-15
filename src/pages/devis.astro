@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-import { site } from '../data/site';
+const apps = (await getCollection('applications')).sort((a, b) => a.data.ordre - b.data.ordre);
 const produits = (await getCollection('produits')).sort((a, b) => a.data.ordre - b.data.ordre);
 ---
-<Base titre="Demander un devis" description="Devis en 1 minute pour nos tuteurs, piquets, poteaux et planches en plastique recyclé.">
+<Base titre="Demander un devis" description="Devis en 1 minute pour nos tuteurs, piquets, poteaux et planches en plastique recyclé." alt="/en/contact/">
   <section><div class="wrap">
     <h1>Demander un devis</h1>
     <p>Une minute suffit. Nous revenons vers vous rapidement avec un prix et un délai.</p>
@@ -19,7 +19,7 @@ const produits = (await getCollection('produits')).sort((a, b) => a.data.ordre -
         </label>
         <label>Usage
           <select name="usage" id="usage">
-            {site.applications.map((a) => <option>{a.titre}</option>)}
+            {apps.map((a) => <option>{a.data.usage_devis}</option>)}
             <option>Particulier / jardin</option><option>Autre</option>
           </select>
         </label>
