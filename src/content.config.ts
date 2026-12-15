@@ -8,6 +8,7 @@ const produits = defineCollection({
     ordre: z.number().default(0),
     accroche: z.string(),
     image: z.string(),
+    galerie: z.array(z.string()).default([]),
     sections: z.array(z.object({ section: z.string(), longueurs: z.string() })),
     couleurs: z.string(),
     usages: z.array(z.string()),

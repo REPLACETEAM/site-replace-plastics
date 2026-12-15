@@ -7,7 +7,10 @@ Site statique Astro, hébergé sur Cloudflare. Tout le contenu est dans des fich
 | Points de vente | `src/data/points-de-vente.csv` (séparateur `;`) |
 | Produits | `src/content/produits/<nom>.md` (une fiche par produit) |
 | Actualités | `src/content/actualites/AAAA-MM-<titre>.md` |
-| Chiffres clés, labels, adresse, applications | `src/data/site.ts` |
+| Chiffres clés, labels, récompenses, téléphone, adresse, applications | `src/data/site.ts` |
+| Gamme mobilier / TP (catalogue) et réalisations | `src/data/gamme.ts` |
+| Photos | `public/images/` (JPG, 1600 px max) |
+| Catalogue PDF | `public/catalogues/` |
 | Redirections des anciennes adresses | `public/_redirects` |
 
 ## Règles
