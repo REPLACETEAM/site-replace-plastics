@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  return (await getCollection('applications')).map((a) => ({ params: { id: a.id }, props: { a } }));
+}
+const { a } = Astro.props;
+const { Content } = await render(a);
+const produits = (await getCollection('produits')).filter((p) => a.data.produits.includes(p.id)).sort((x, y) => x.data.ordre - y.data.ordre);
+---
+<Base titre={a.data.titre} description={a.data.resume} alt={`/en/applications/${a.id}/`}>
+  <section><div class="wrap deux" style="align-items:center">
+    <div>
+      <h1>{a.data.titre}</h1>
+      <p style="font-size:18px">{a.data.resume}</p>
+      <div class="actions">
+        <a class="btn" href={`/devis/?usage=${encodeURIComponent(a.data.usage_devis)}`}>Demander un devis</a>
+        {a.data.lien && <a class="btn sec" href={a.data.lien.url}>{a.data.lien.texte}</a>}
+      </div>
+    </div>
+    <img src={a.data.image} alt={a.data.titre} style="border-radius:12px;aspect-ratio:4/3;object-fit:cover;width:100%" />
+  </div></section>
+  {a.data.blocs.length > 0 && <section class="alt"><div class="wrap grille">{a.data.blocs.map((b) => <div class="carte"><h3>{b.titre}</h3><p>{b.texte}</p></div>)}</div></section>}
+  {a.data.exemples.length > 0 && <section><div class="wrap"><h2>Exemples d'utilisation</h2><div class="labels">{a.data.exemples.map((e) => <span>{e}</span>)}</div></div></section>}
+  {a.data.galerie.length > 0 && <section><div class="wrap"><h2>En situation</h2><div class="galerie">{a.data.galerie.map((g) => <figure><img src={g.image} alt={g.legende} loading="lazy" /><figcaption>{g.legende}</figcaption></figure>)}</div></div></section>}
+  {produits.length > 0 && <section class="alt"><div class="wrap"><h2>Produits adaptés</h2><div class="grille">{produits.map((p) => <a class="carte" href={`/produits/${p.id}/`} style="text-decoration:none;color:inherit"><img src={p.data.image} alt={p.data.titre} loading="lazy" /><h3>{p.data.titre}</h3><p>{p.data.accroche}</p></a>)}</div></div></section>}
+  <section><div class="wrap"><Content /><p><a href="/applications/">← Toutes les applications</a></p></div></section>
+</Base>

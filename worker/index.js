@@ -3,7 +3,7 @@
 async function formulaire(request, env) {
   const donnees = Object.fromEntries(await request.formData());
   const type = donnees.formulaire || 'contact';
-  const lignes = Object.entries(donnees).filter(([k]) => k !== 'formulaire').map(([k, v]) => `${k} : ${v}`).join('\n');
+  const lignes = Object.entries(donnees).filter(([k]) => k !== 'formulaire' && k !== 'retour').map(([k, v]) => `${k} : ${v}`).join('\n');
   if (env.RESEND_API_KEY) {
     await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -17,7 +17,9 @@ async function formulaire(request, env) {
       }),
     });
   }
-  return Response.redirect(new URL('/merci/', request.url), 303);
+  // Page de remerciement : /merci/ par défaut, /en/thank-you/ pour la version anglaise.
+  const retour = donnees.retour === '/en/thank-you/' ? '/en/thank-you/' : '/merci/';
+  return Response.redirect(new URL(retour, request.url), 303);
 }
 
 export default {

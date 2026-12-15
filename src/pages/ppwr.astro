@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+// Contenu repris de la fiche « Comment REPLACE répond au PPWR » (public/catalogues/fiche-replace-ppwr-cosmetique.pdf).
+const calendrier = [
+  ['2026', 'Contrôle des substances et dossiers de conformité.'],
+  ['2030', 'Recyclabilité d’au moins 70 % obligatoire, et taux minimal de plastique recyclé selon les catégories.'],
+  ['2035', 'Recyclage effectif « à grande échelle » via les centres de tri et les filières REP (Recycled at Scale).'],
+  ['2038', 'Grade C interdit : seuls les grades A (≥ 95 %) et B (≥ 80 %) seront autorisés sur le marché.'],
+];
+const exemples = [
+  ['Rouge à lèvres', '≈ 15 g d’emballage', '97 %', 'ABS/PP/POM 11 g · métal 3,5 g · autres 0,5 g'],
+  ['Mascara', '≈ 10 g d’emballage', '90 %', 'PP/ABS/PBT/PE 9 g · brosse et résidus 1 g'],
+  ['Poudre compacte', '≈ 35 g d’emballage', '83 %', 'ABS/SAN 25 g · godet alu 4 g · miroir, aimant, colle 6 g'],
+];
+const boucle = [
+  ['Le gisement', 'Récupération multicanal : bacs jaunes, magasins, salons, B2B…'],
+  ['Démontage', 'Séparation et traçabilité des matières.'],
+  ['Valorisation', 'L’aluminium est revendu, les plastiques sont transformés en profilés.'],
+  ['Palettes', 'Faites à partir de profilés REPLACE, elles sont vendues ou louées à la cosmétique.'],
+  ['Réemploi et recyclage', 'La boucle est bouclée.'],
+];
+const gains = [
+  ['Restez sur le marché', 'Une filière de recyclage effective pour vos formats complexes.'],
+  ['Moins de malus REP', 'Un meilleur grade de recyclabilité, une éco-contribution mieux modulée.'],
+  ['Vos déchets, vos palettes', 'Plastique recyclé et réemploi pour votre logistique.'],
+  ['Des preuves pour vos dossiers', 'Traçabilité et données pour votre documentation technique.'],
+];
+const roles = [
+  ['Marques', 'Écoconception, éco-contribution, financement du pilote de reprise', 'Éco-contribution et contrat'],
+  ['Éco-organismes et collectivités', 'Collecte séparée, tri, adaptation aux petits formats', 'Éco-contributions (REP)'],
+  ['REPLACE', 'Reprise, démontage, traçabilité, fabrication des palettes, recyclage', 'Prestation et recettes matières'],
+  ['Marques', 'Achat ou location des palettes : la boucle est fermée', 'Achat ou location'],
+];
+const chiffres = [
+  ['4 000 t/an', 'Capacité de traitement à ce jour'],
+  ['99,9 %', 'Rendement matière, part plastique'],
+  ['+ 150 000', 'Palettes par an de capacité, specs sur mesure'],
+  ['3 000', 'Palettes déjà en rotation'],
+];
+---
+<Base titre="Emballages cosmétiques et PPWR" description="Comment REPLACE aide les marques cosmétiques à répondre au règlement européen PPWR : démontage des emballages complexes et palettes en plastique recyclé." alt="/en/ppwr/">
+  <section class="hero"><div class="wrap"><div>
+    <small style="font-weight:700;color:var(--vert);letter-spacing:.05em">COSMÉTIQUE · RÈGLEMENT (UE) 2025/40</small>
+    <h1>Comment REPLACE répond au PPWR pour les emballages cosmétiques</h1>
+    <p>Le règlement européen PPWR impose des emballages recyclables. REPLACE démonte les emballages cosmétiques complexes et transforme leur plastique en palettes logistiques pour la cosmétique.</p>
+    <div class="actions">
+      <a class="btn" href="/devenir-partenaire/">Définir un projet pilote</a>
+      <a class="btn sec" href="/catalogues/fiche-replace-ppwr-cosmetique.pdf" download>Télécharger la fiche (PDF)</a>
+    </div>
+  </div><img class="visuel" src="/images/palette.jpg" alt="Palette en profilés REPLACE" /></div></section>
+
+  <section><div class="wrap">
+    <h2>Le calendrier PPWR</h2>
+    <div class="frise">{calendrier.map(([an, t]) => <div><strong>{an}</strong>{t}</div>)}</div>
+  </div></section>
+
+  <section class="alt"><div class="wrap">
+    <h2>Maquillage complexe : ce que REPLACE en valorise</h2>
+    <div class="grille">{exemples.map(([nom, poids, part, detail]) => <div class="carte"><h3>{nom}</h3><small>{poids}</small><div class="chiffre">{part}</div><p>valorisables</p><small>{detail}</small></div>)}</div>
+    <p><small class="note-legale">Exemples et ordres de grandeur indicatifs, à valider avec vos spécifications. Le procédé IPRA traite aussi les complexes métalloplastiques.</small></p>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>La boucle REPLACE</h2>
+    <div class="frise">{boucle.map(([t, d], i) => <div><strong>{i + 1}. {t}</strong>{d}</div>)}</div>
+  </div></section>
+
+  <section class="alt"><div class="wrap">
+    <h2>Ce que votre marque y gagne</h2>
+    <div class="grille">{gains.map(([t, d]) => <div class="carte"><h3>✓ {t}</h3><p>{d}</p></div>)}</div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>Recycler plutôt qu'incinérer</h2>
+    <p>Divisez par <strong>30</strong> l'impact carbone de vos déchets cosmétiques.</p>
+    <p style="margin-bottom:4px">Incinération : 2,27 kg CO₂e par kg</p><div class="barre"></div>
+    <p style="margin:12px 0 4px">REPLACE, technologie IPRA : 0,071 kg CO₂e par kg</p><div class="barre court"></div>
+    <p><small class="note-legale">ACV vérifiée · ISO 14040/14044 · méthode PEF EF3.1 · revue critique indépendante (2024).</small></p>
+  </div></section>
+
+  <section class="alt"><div class="wrap">
+    <h2>Qui fait quoi, qui paie</h2>
+    <table><thead><tr><th>Acteur</th><th>Rôle</th><th>Financement</th></tr></thead>
+      <tbody>{roles.map(([a, r, f]) => <tr><td><strong>{a}</strong></td><td>{r}</td><td>{f}</td></tr>)}</tbody></table>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="grille">{chiffres.map(([v, l]) => <div><div class="chiffre">{v}</div>{l}</div>)}</div>
+    <p style="margin-top:24px">Démarré en France, pensé pour l'Europe : le modèle REPLACE est conçu pour être dupliqué avec des partenaires locaux, au plus près de vos sites.</p>
+    <div class="encart" style="margin-top:24px">
+      <div><h2 style="margin:0">Définissons ensemble un projet pilote sur mesure pour vos gisements.</h2></div>
+      <div class="actions" style="margin:0"><a class="btn" href="/devenir-partenaire/">Nous contacter</a><a class="btn sec" href={`mailto:${site.email}?subject=PPWR%20-%20projet%20pilote`}>{site.email}</a></div>
+    </div>
+    <p><small class="note-legale">Règlement (UE) 2025/40. Information générale, pas un avis juridique.</small></p>
+  </div></section>
+</Base>

@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../../data/site';
+const produits = (await getCollection('produitsEn')).sort((a, b) => a.data.ordre - b.data.ordre);
+---
+<Base titre="Contact and quotes" description="Contact REPLACE or request a quote for recycled plastic stakes, posts and boards." lang="en" alt="/contact/">
+  <section><div class="wrap">
+    <h1>Contact and quotes</h1>
+    <p>{site.adresse}<br /><a href={`mailto:${site.email}`}>{site.email}</a><br />+33 {site.telephone.slice(1)}</p>
+    <p>Tell us what you need. Our sales team will get back to you quickly with a price and a lead time.</p>
+    <form method="post" action="/api/formulaire">
+      <input type="hidden" name="formulaire" value="contact (EN)" />
+      <input type="hidden" name="retour" value="/en/thank-you/" />
+      <div class="deux">
+        <label>Subject
+          <select name="produit">
+            {produits.map((p) => <option value={p.data.titre}>{p.data.titre}</option>)}
+            <option>Cosmetic packaging / PPWR</option>
+            <option>Furniture / landscaping</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Quantity (if known)<input name="quantite" placeholder="e.g. 5,000 pieces" /></label>
+      </div>
+      <div class="deux">
+        <label>Full name<input name="nom" required /></label>
+        <label>Company<input name="societe" /></label>
+      </div>
+      <div class="deux">
+        <label>Email<input type="email" name="email" required /></label>
+        <label>Country<input name="pays" required /></label>
+      </div>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <label style="font-weight:400;display:flex;gap:8px;align-items:start"><input type="checkbox" required /> I agree that REPLACE may use this information to answer my request.</label>
+      <button class="btn" type="submit">Send</button>
+    </form>
+  </div></section>
+</Base>

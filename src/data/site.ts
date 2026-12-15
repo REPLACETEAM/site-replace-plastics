@@ -1,6 +1,7 @@
 // Informations générales du site. Modifiez ici, tout le site suit.
 export const site = {
   nom: 'REPLACE',
+  url: 'https://replace-plastics.com',
   slogan: 'Profilés en plastique 100 % recyclé, fabriqués en France',
   adresse: '310 rue de la Corvée, 51800 Vienne-le-Château, France',
   email: 'contact@replace-plastics.com',
@@ -29,10 +30,4 @@ export const site = {
     'Solar Impulse Efficient Solution - 2022',
   ],
   labels: ['Origine France Garantie (AFNOR Cert. 112452)', 'Sival Innovation, médaille d’or', 'ACV ISO 14040-14044', 'Cosmetic 360 Award 2026', 'Trophée Usine RSE 2025'],
-  applications: [
-    { titre: 'Agriculture', image: '/images/vigne-plantation.jpg', texte: 'Tuteurs, piquets et marquants pour la vigne et l’arboriculture.' },
-    { titre: 'Aménagement', image: '/images/salon-jardin.jpg', texte: 'Mobilier urbain, clôtures, aménagements paysagers.' },
-    { titre: 'Transport et logistique', image: '/images/palette.jpg', texte: 'Planches pour palettes assemblées.' },
-    { titre: 'Signalisation', image: '/images/panneaux-routiers.jpg', texte: 'Poteaux pour la signalétique routière.' },
-  ],
 };

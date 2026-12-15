@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+// English version of /ppwr/. Source: public/catalogues/fiche-replace-ppwr-cosmetique.pdf (French).
+const calendrier = [
+  ['2026', 'Control of substances and compliance files.'],
+  ['2030', 'At least 70% recyclability required, plus a minimum recycled plastic content depending on the category.'],
+  ['2035', 'Effective recycling "at scale" through sorting centres and EPR schemes (Recycled at Scale).'],
+  ['2038', 'Grade C banned: only grades A (≥ 95%) and B (≥ 80%) will be allowed on the market.'],
+];
+const exemples = [
+  ['Lipstick', '≈ 15 g of packaging', '97%', 'ABS/PP/POM 11 g · metal 3.5 g · other 0.5 g'],
+  ['Mascara', '≈ 10 g of packaging', '90%', 'PP/ABS/PBT/PE 9 g · brush and residues 1 g'],
+  ['Compact powder', '≈ 35 g of packaging', '83%', 'ABS/SAN 25 g · aluminium pan 4 g · mirror, magnet, glue 6 g'],
+];
+const boucle = [
+  ['Collection', 'Multi-channel collection: household recycling bins, shops, trade fairs, B2B…'],
+  ['Dismantling', 'Material separation and traceability.'],
+  ['Recovery', 'Aluminium is sold on, plastics are turned into profiles.'],
+  ['Pallets', 'Made from REPLACE profiles, they are sold or leased to the cosmetics industry.'],
+  ['Reuse and recycling', 'The loop is closed.'],
+];
+const gains = [
+  ['Stay on the market', 'An effective recycling stream for your complex formats.'],
+  ['Lower EPR penalties', 'A better recyclability grade and better-modulated eco-fees.'],
+  ['Your waste, your pallets', 'Recycled plastic and reuse for your logistics.'],
+  ['Evidence for your files', 'Traceability and data for your technical documentation.'],
+];
+const roles = [
+  ['Brands', 'Eco-design, eco-fees, funding the take-back pilot', 'Eco-fees and contract'],
+  ['EPR organisations and local authorities', 'Separate collection, sorting, adaptation to small formats', 'Eco-fees (EPR)'],
+  ['REPLACE', 'Take-back, dismantling, traceability, pallet manufacturing, recycling', 'Service fee and material revenue'],
+  ['Brands', 'Buy or lease the pallets: the loop is closed', 'Purchase or lease'],
+];
+const chiffres = [
+  ['4,000 t/yr', 'Current processing capacity'],
+  ['99.9%', 'Material yield, plastic fraction'],
+  ['+150,000', 'Pallets per year of capacity, custom specs'],
+  ['3,000', 'Pallets already in rotation'],
+];
+---
+<Base titre="Cosmetic packaging and the PPWR" description="How REPLACE helps cosmetic brands meet the EU PPWR: dismantling complex packaging and turning it into recycled plastic pallets." alt="/ppwr/" lang="en">
+  <section class="hero"><div class="wrap"><div>
+    <small style="font-weight:700;color:var(--vert);letter-spacing:.05em">COSMETICS · REGULATION (EU) 2025/40</small>
+    <h1>How REPLACE meets the PPWR for cosmetic packaging</h1>
+    <p>The EU Packaging and Packaging Waste Regulation (PPWR) requires recyclable packaging. REPLACE dismantles complex cosmetic packaging and turns its plastic into logistics pallets for the cosmetics industry.</p>
+    <div class="actions">
+      <a class="btn" href="/en/contact/">Set up a pilot project</a>
+      <a class="btn sec" href="/catalogues/fiche-replace-ppwr-cosmetique.pdf" download>Download the fact sheet (PDF, French)</a>
+    </div>
+  </div><img class="visuel" src="/images/palette.jpg" alt="Pallet made from REPLACE profiles" /></div></section>
+
+  <section><div class="wrap">
+    <h2>The PPWR timeline</h2>
+    <div class="frise">{calendrier.map(([an, t]) => <div><strong>{an}</strong>{t}</div>)}</div>
+  </div></section>
+
+  <section class="alt"><div class="wrap">
+    <h2>Complex make-up packaging: what REPLACE recovers</h2>
+    <div class="grille">{exemples.map(([nom, poids, part, detail]) => <div class="carte"><h3>{nom}</h3><small>{poids}</small><div class="chiffre">{part}</div><p>recoverable</p><small>{detail}</small></div>)}</div>
+    <p><small class="note-legale">Examples and indicative orders of magnitude, to be confirmed with your specifications. The IPRA process also handles metal-plastic composites.</small></p>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>The REPLACE loop</h2>
+    <div class="frise">{boucle.map(([t, d], i) => <div><strong>{i + 1}. {t}</strong>{d}</div>)}</div>
+  </div></section>
+
+  <section class="alt"><div class="wrap">
+    <h2>What your brand gains</h2>
+    <div class="grille">{gains.map(([t, d]) => <div class="carte"><h3>✓ {t}</h3><p>{d}</p></div>)}</div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>Recycle rather than incinerate</h2>
+    <p>Cut the carbon impact of your cosmetic waste by a factor of <strong>30</strong>.</p>
+    <p style="margin-bottom:4px">Incineration: 2.27 kg CO₂e per kg</p><div class="barre"></div>
+    <p style="margin:12px 0 4px">REPLACE, IPRA technology: 0.071 kg CO₂e per kg</p><div class="barre court"></div>
+    <p><small class="note-legale">Verified LCA · ISO 14040/14044 · PEF EF3.1 method · independent critical review (2024).</small></p>
+  </div></section>
+
+  <section class="alt"><div class="wrap">
+    <h2>Who does what, who pays</h2>
+    <table><thead><tr><th>Stakeholder</th><th>Role</th><th>Funding</th></tr></thead>
+      <tbody>{roles.map(([a, r, f]) => <tr><td><strong>{a}</strong></td><td>{r}</td><td>{f}</td></tr>)}</tbody></table>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="grille">{chiffres.map(([v, l]) => <div><div class="chiffre">{v}</div>{l}</div>)}</div>
+    <p style="margin-top:24px">Started in France, designed for Europe: the REPLACE model is built to be replicated with local partners, as close as possible to your sites.</p>
+    <div class="encart" style="margin-top:24px">
+      <div><h2 style="margin:0">Let's design a tailored pilot project for your waste streams.</h2></div>
+      <div class="actions" style="margin:0"><a class="btn" href="/en/contact/">Contact us</a><a class="btn sec" href={`mailto:${site.email}?subject=PPWR%20pilot%20project`}>{site.email}</a></div>
+    </div>
+    <p><small class="note-legale">Regulation (EU) 2025/40. General information, not legal advice.</small></p>
+  </div></section>
+</Base>

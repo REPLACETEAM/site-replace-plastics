@@ -6,11 +6,11 @@
 /planches/              /produits/planches/    301
 /nos-points-de-ventes/  /points-de-vente/      301
 /actu/                  /actualites/           301
-/les-applications/      /#applications         301
-/agriculture/           /#applications         301
-/amenagement/           /gamme/         301
-/transport-et-logistique/ /#applications       301
-/signaletique/          /gamme/#tp         301
+/les-applications/      /applications/         301
+/agriculture/           /applications/agriculture/ 301
+/amenagement/           /applications/amenagement/ 301
+/transport-et-logistique/ /applications/logistique/ 301
+/signaletique/          /applications/signalisation/ 301
 /lentreprise/           /qui-sommes-nous/                  301
 /nos-valeurs/           /qui-sommes-nous/                  301
 /lequipe/               /qui-sommes-nous/                  301

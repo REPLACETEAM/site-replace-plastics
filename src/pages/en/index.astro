@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../../data/site';
+import { realisations } from '../../data/gamme';
+const produits = (await getCollection('produitsEn')).sort((a, b) => a.data.ordre - b.data.ordre);
+const apps = (await getCollection('applicationsEn')).sort((a, b) => a.data.ordre - b.data.ordre);
+const chiffres = [
+  ['6,300 t', 'of CO2 avoided per year'],
+  ['2,500 t', 'of plastics processed per year'],
+  ['3 million', 'vine markers sold'],
+  ['75%', 'of complex plastics are not recycled'],
+];
+---
+<Base lang="en" alt="/">
+  <div class="hero"><div class="wrap"><div>
+    <h1>Replace wood and virgin plastic with 100% recycled composite, made in France</h1>
+    <p>Stakes, posts and boards made from recycled plastic: rot-proof, maintenance-free, with a 10-year guarantee and 100% recyclable.</p>
+    <div class="actions">
+      <a class="btn" href="/en/contact/">Request a quote</a>
+      <a class="btn sec" href="/en/ppwr/">Cosmetic packaging & PPWR</a>
+      <a class="btn sec" href={site.catalogue} download>2026 catalogue (PDF, French)</a>
+    </div>
+  </div><img class="visuel" src="/images/banc-serpentin.jpg" alt="REPLACE bench made from recycled composite" /></div></div>
+
+  <section><div class="wrap">
+    <h2>Our products</h2>
+    <div class="grille">
+      {produits.map((p) => (
+        <a class="carte" href={`/en/products/${p.id}/`} style="text-decoration:none;color:inherit">
+          <img src={p.data.image} alt={p.data.titre} loading="lazy" />
+          <h3>{p.data.titre}</h3>
+          <p>{p.data.accroche}</p>
+          <small>Sections: {p.data.sections.map((s) => s.section).join(' · ')}</small>
+        </a>
+      ))}
+    </div>
+  </div></section>
+
+  <section class="alt"><div class="wrap">
+    <h2>What are they used for?</h2>
+    <div class="grille">
+      {apps.map((a) => (<a class="carte" href={`/en/applications/${a.id}/`} style="text-decoration:none;color:inherit"><img src={a.data.image} alt={a.data.titre} loading="lazy" style="aspect-ratio:4/3;object-fit:cover" /><h3>{a.data.titre}</h3><p>{a.data.resume}</p><span style="color:var(--vert)">Learn more →</span></a>))}
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="encart">
+      <div>
+        <small style="font-weight:700;color:var(--vert);letter-spacing:.05em">COSMETICS · PPWR</small>
+        <h2 style="margin-top:6px">Your complex cosmetic packaging becomes pallets</h2>
+        <p>The EU PPWR requires recyclable packaging. REPLACE dismantles complex cosmetic packaging and turns its plastic into logistics pallets for the cosmetics industry.</p>
+        <div class="actions"><a class="btn" href="/en/ppwr/">How REPLACE meets the PPWR</a></div>
+      </div>
+      <div><div class="chiffre">÷ 30</div><p>the carbon impact of your cosmetic waste, compared with incineration (LCA ISO 14040/14044).</p></div>
+    </div>
+  </div></section>
+
+  <section class="alt"><div class="wrap">
+    <h2>Furniture, landscaping and public works</h2>
+    <p>Benches, picnic tables, composters, planters, sand fences, bollards and markers: a full range of finished products in IPRA®.</p>
+    <div class="galerie">{realisations.slice(0, 4).map((r) => <figure><img src={r.image} alt="" loading="lazy" /></figure>)}</div>
+    <div class="actions"><a class="btn sec" href={site.catalogue} download>See the full range in the catalogue (PDF, French)</a></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>REPLACE in figures</h2>
+    <div class="grille">{chiffres.map(([v, l]) => (<div><div class="chiffre">{v}</div>{l}</div>))}</div>
+    <h2 style="margin-top:40px">Labels and awards</h2>
+    <div class="labels">{site.labels.map((l) => <span>{l}</span>)}</div>
+    <div class="actions"><a class="btn" href="/en/about/">About REPLACE</a></div>
+  </div></section>
+</Base>
