@@ -5,8 +5,7 @@
 - Comment mettre à jour le contenu : voir `CLAUDE.md`.
 
 ## Mise en ligne sur Cloudflare
-Cloudflare > Workers & Pages > Créer > Pages > Connecter à Git > `site-replace-plastics`.
-- Framework : Astro
+Cloudflare > Workers & Pages > Créer > Importer un dépôt Git > `site-replace-plastics`.
 - Commande de build : `npm run build`
-- Dossier de sortie : `dist`
-Chaque modification fusionnée sur `main` est mise en ligne automatiquement ; chaque branche a son lien d'aperçu.
+- Commande de déploiement : `npx wrangler deploy` (lit `wrangler.jsonc`)
+Chaque modification fusionnée sur `main` est mise en ligne automatiquement.
