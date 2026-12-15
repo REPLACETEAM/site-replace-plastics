@@ -11,8 +11,6 @@ galerie:
 sections:
   - section: 1,8 x 7 cm
     longueurs: de 1,4 à 1,9 m
-  - section: 2,4 x 7 cm
-    longueurs: de 1,4 à 1,9 m
 couleurs: Nuances de gris
 usages:
   - Platelage
