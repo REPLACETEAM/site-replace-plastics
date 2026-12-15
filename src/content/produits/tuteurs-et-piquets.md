@@ -10,6 +10,7 @@ galerie:
   - /images/tuteur-arbre.jpg
   - /images/protection-arbres.jpg
   - /images/piquet-4x4.png
+  - /images/ganivelle-trottoir.jpg
 sections:
   - section: Tuteur 2 x 2 cm
     longueurs: 0,6 - 0,7 - 0,8 - 0,9 - 1 - 1,2 m

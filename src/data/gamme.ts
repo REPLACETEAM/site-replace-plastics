@@ -34,7 +34,7 @@ export const gamme: Famille[] = [
       { nom: 'Assis-debout Syrah', details: ['l 1500 x P 295 x h 654'] },
       { nom: 'Barrière de protection', details: ['Avec ou sans porte simple ou double', 'Sur mesure'] },
       { nom: 'Support vélos', details: ['1 à 6 vélos, livré monté', 'L 900 x l 400 x h 720'] },
-      { nom: 'Ganivelle IPRA® 10 m', details: ['Piquets 2 x 2 ou 2,5 x 2,5 cm, hauteur 80 à 150 cm', 'Espacement 2, 4, 6 ou 8 cm', 'Sur mesure'] },
+      { nom: 'Ganivelle IPRA® 10 m', details: ['Piquets 2 x 2 ou 2,5 x 2,5 cm, hauteur 80 à 150 cm', 'Espacement 2, 4, 6 ou 8 cm', 'Sur mesure'], image: '/images/ganivelle-espace-vert.jpg' },
       { nom: 'Poubelle urbaine 80 L', details: ['H 80 cm, Ø 47 cm, livrée montée', 'Fermeture clé triangle, anti-graffitis', 'Conforme NF P 99-610'] },
       { nom: 'Banc urbain', details: ['L 160 cm, assise 43 cm, 65 kg', 'Piétement en fonte de fonderie française', 'Conforme NF P 99-610'] },
       { nom: 'Banc en pierre naturelle', details: ['Assise et angles en IPRA®', 'L 215 x l 50 x H 46 cm, 1000 kg', 'Granit, multicolore ou Thénac'] },
@@ -64,4 +64,8 @@ export const realisations = [
   { image: '/images/panneaux-routiers.jpg', legende: 'Signalisation routière' },
   { image: '/images/table-pique-nique-couleur.jpg', legende: 'Table de pique-nique en couleur' },
   { image: '/images/tables-interieur.jpg', legende: 'Mobilier d’intérieur' },
+  { image: '/images/ganivelle-espace-vert.jpg', legende: 'Ganivelle IPRA® en espace vert' },
+  { image: '/images/ganivelle-massif.jpg', legende: 'Ganivelle IPRA® autour d’un massif' },
+  { image: '/images/ganivelle-trottoir.jpg', legende: 'Ganivelle IPRA® le long d’un trottoir' },
+  { image: '/images/ganivelle-atelier.jpg', legende: 'Ganivelle IPRA® à l’atelier' },
 ];

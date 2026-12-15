@@ -9,7 +9,7 @@ galerie:
   - /images/palette.jpg
 sections:
   - section: Poteau 4 x 8 cm
-    longueurs: 1,8 - 2,5 m (existe aussi en version aboutable)
+    longueurs: 1,5 - 1,8 - 2 - 2,5 m, avec ou sans pointe (existe aussi en version aboutable)
 couleurs: Nuances de gris
 usages:
   - Poteaux de signalisation
