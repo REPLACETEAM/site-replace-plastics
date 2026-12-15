@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base titre="Qui sommes-nous" description="REPLACE, startup industrielle de Vienne-le-Château (Marne), recycle les plastiques composites en profilés IPRA® 100 % recyclés et recyclables.">
+  <section><div class="wrap deux" style="align-items:center">
+    <div>
+      <h1>Qui sommes-nous ?</h1>
+      <p>REPLACE est une startup industrielle qui apporte des solutions concrètes pour recycler les plastiques composites et multi-composants, de façon circulaire, locale et avec un faible impact environnemental.</p>
+      <p>Notre technologie brevetée IPRA® les transforme en profilés finis ou semi-finis de qualité : tuteurs, piquets, poteaux et planches.</p>
+      <p>Ces matériaux, autrefois enfouis ou incinérés, trouvent une nouvelle vie. Ils sont 100 % recyclés et recyclables, et ont 30 fois moins d'impact que s'ils étaient incinérés (analyse de cycle de vie ISO 14040-14044).</p>
+    </div>
+    <img src="/images/ligne-production.jpg" alt="Ligne de production IPRA à Vienne-le-Château" style="border-radius:12px" />
+  </div></section>
+  <section class="alt"><div class="wrap">
+    <h2>Une équipe à taille humaine, dans la Marne</h2>
+    <div class="galerie">
+      <figure><img src="/images/equipe-usine.jpg" alt="Dans l'usine REPLACE" loading="lazy" /></figure>
+      <figure><img src="/images/equipe-portrait.jpg" alt="REPLACE à Vienne-le-Château" loading="lazy" /></figure>
+      <figure><img src="/images/salon-stand.jpg" alt="REPLACE sur un salon professionnel" loading="lazy" /></figure>
+    </div>
+    <p style="margin-top:16px">{site.adresse}</p>
+  </div></section>
+  <section><div class="wrap">
+    <h2>Labels</h2>
+    <div class="labels">{site.labels.map((l) => <span>{l}</span>)}</div>
+    <h2 style="margin-top:40px">Récompenses</h2>
+    <ul>{site.recompenses.map((r) => <li>{r}</li>)}</ul>
+  </div></section>
+</Base>

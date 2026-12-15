@@ -16,11 +16,12 @@ const { titre, description = site.slogan } = Astro.props;
       <div class="wrap">
         <a href="/"><img src={site.logo} alt="REPLACE" /></a>
         <nav>
-          <a href="/produits/">Produits</a>
-          <a href="/#applications">Applications</a>
+          <a href="/produits/">Profilés</a>
+          <a href="/gamme/">Mobilier et TP</a>
           <a href="/points-de-vente/">Où acheter</a>
           <a href="/actualites/">Actualités</a>
-          <a href="/devenir-partenaire/">Devenir partenaire</a>
+          <a href="/qui-sommes-nous/">Qui sommes-nous</a>
+          <a href="/devenir-partenaire/">Partenaires</a>
           <a href="/contact/">Contact</a>
         </nav>
         <a class="btn" href="/devis/">Demander un devis</a>
@@ -29,8 +30,8 @@ const { titre, description = site.slogan } = Astro.props;
     <main><slot /></main>
     <footer>
       <div class="wrap grille">
-        <div><strong>REPLACE</strong><br />{site.adresse}<br /><a href={`mailto:${site.email}`}>{site.email}</a></div>
-        <div><a href="/produits/">Nos produits</a><br /><a href="/points-de-vente/">Où acheter</a><br /><a href="/devis/">Demander un devis</a></div>
+        <div><strong>REPLACE</strong><br />{site.adresse}<br /><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={`tel:+33${site.telephone.replace(/ /g, '').slice(1)}`}>{site.telephone}</a></div>
+        <div><a href="/produits/">Nos produits</a><br /><a href="/points-de-vente/">Où acheter</a><br /><a href="/devis/">Demander un devis</a><br /><a href={site.catalogue}>Catalogue 2026 (PDF)</a></div>
         <div><a href={site.cgv}>CGV B2B et distributeurs</a><br /><a href="/mentions-legales/">Mentions légales</a><br /><a href={site.linkedin}>LinkedIn</a></div>
       </div>
     </footer>

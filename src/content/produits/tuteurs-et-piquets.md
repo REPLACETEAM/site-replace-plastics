@@ -2,19 +2,29 @@
 titre: Tuteurs et piquets
 ordre: 1
 accroche: Des tuteurs à pointe intégrée qui remplacent le bois en vigne, en arboriculture et au jardin.
-image: https://replace-plastics.com/wp-content/uploads/2023/11/produits-replace-transparent-1024x1024.png
+image: /images/tuteurs-lot.png
+galerie:
+  - /images/vigne-tuteurs.jpg
+  - /images/vigne-plantation.jpg
+  - /images/tuteurs-pointes.jpg
+  - /images/tuteur-arbre.jpg
+  - /images/protection-arbres.jpg
+  - /images/piquet-4x4.png
 sections:
-  - section: 2 x 2 cm
-    longueurs: de 0,6 à 1,2 m
-  - section: 2,5 x 2,5 cm
-    longueurs: de 1 à 1,9 m
-  - section: 4 x 4 cm
-    longueurs: de 1 à 1,5 m ou de 2 à 2,5 m
+  - section: Tuteur 2 x 2 cm
+    longueurs: 0,6 - 0,7 - 0,8 - 0,9 - 1 - 1,2 m
+  - section: Tuteur 2,5 x 2,5 cm
+    longueurs: 1 - 1,2 - 1,5 - 1,9 m
+  - section: Piquet 4 x 4 cm
+    longueurs: 1 - 1,5 - 2 - 2,5 m
 couleurs: Nuances de gris
 usages:
   - Viticulture (marquants de vigne)
-  - Arboriculture
-  - Jardin et maraîchage
+  - Tuteurage de plantes et de jeunes arbres
+  - Plantation de haies
+  - Clôtures, y compris électrifiées
+  - Bordures et ancrage de bâches
+  - Jalonneurs et signalisation de chantier
 caracteristiques:
   - Composite 100 % recyclé, pointe intégrée
   - Garantie 10 ans

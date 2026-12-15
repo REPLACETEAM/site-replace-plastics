@@ -5,7 +5,7 @@ import { site } from '../data/site';
 <Base titre="Contact">
   <section><div class="wrap">
     <h1>Contact</h1>
-    <p>{site.adresse}<br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+    <p>{site.adresse}<br /><a href={`mailto:${site.email}`}>{site.email}</a><br />{site.telephone}</p>
     <p>Pour un prix, le plus rapide est la <a href="/devis/">demande de devis</a>.</p>
     <form method="post" action="/api/formulaire">
       <input type="hidden" name="formulaire" value="contact" />

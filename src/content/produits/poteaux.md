@@ -3,13 +3,19 @@ titre: Poteaux
 ordre: 2
 accroche: Des poteaux robustes pour le mobilier urbain, la signalétique et les clôtures.
 image: https://replace-plastics.com/wp-content/uploads/2023/12/4-1.png
+galerie:
+  - /images/panneaux-routiers.jpg
+  - /images/banc-terrasse.jpg
+  - /images/palette.jpg
 sections:
-  - section: 4 x 8 cm
-    longueurs: de 1 à 1,5 m ou de 2 à 2,5 m
+  - section: Poteau 4 x 8 cm
+    longueurs: 1,8 - 2,5 m (existe aussi en version aboutable)
 couleurs: Nuances de gris
 usages:
-  - Mobilier et aménagement urbain
-  - Signalétique routière
+  - Poteaux de signalisation
+  - Lambourdes et platelage
+  - Palettes assemblées
+  - Mobilier et bordures
   - Clôtures
 caracteristiques:
   - Composite circulaire recyclé, fabriqué en France à partir de matières françaises

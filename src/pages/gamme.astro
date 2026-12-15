@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import { gamme, realisations } from '../data/gamme';
+import { site } from '../data/site';
+---
+<Base titre="Mobilier, aménagement et TP" description="Mobilier urbain, bancs, tables, composteurs, ganivelles, bornes et jalonneurs en composite recyclé IPRA®, fabriqués en France.">
+  <section><div class="wrap">
+    <h1>Mobilier, aménagement et travaux publics</h1>
+    <p>Des produits finis en composite 100 % recyclé et recyclable IPRA®. Dimensions sur mesure et autres modèles sur demande.</p>
+    <div class="actions">
+      <a class="btn" href={site.catalogue} download>Télécharger le catalogue 2026 (PDF)</a>
+      <a class="btn sec" href="/devis/?usage=Aménagement">Demander un devis</a>
+    </div>
+  </div></section>
+  <section class="alt"><div class="wrap">
+    <h2>Réalisations</h2>
+    <div class="galerie">{realisations.map((r) => <figure><img src={r.image} alt={r.legende} loading="lazy" /><figcaption>{r.legende}</figcaption></figure>)}</div>
+  </div></section>
+  {gamme.map((f) => (
+    <section id={f.id}><div class="wrap">
+      <h2>{f.titre}</h2>
+      <p>{f.intro}</p>
+      <div class="grille">
+        {f.articles.map((a) => (
+          <div class="carte">
+            {a.image && <img src={a.image} alt={a.nom} loading="lazy" />}
+            <h3>{a.nom}</h3>
+            <ul>{a.details.map((d) => <li>{d}</li>)}</ul>
+            <a href={`/devis/?produit=${encodeURIComponent('Autre / sur mesure')}&modele=${encodeURIComponent(a.nom)}`}>Demander un devis →</a>
+          </div>
+        ))}
+      </div>
+    </div></section>
+  ))}
+</Base>

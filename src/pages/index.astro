@@ -2,18 +2,20 @@
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { site } from '../data/site';
+import { realisations } from '../data/gamme';
 const produits = (await getCollection('produits')).sort((a, b) => a.data.ordre - b.data.ordre);
 const actus = (await getCollection('actualites')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 ---
 <Base>
-  <div class="hero"><div class="wrap">
+  <div class="hero"><div class="wrap"><div>
     <h1>Remplacez le bois et le plastique vierge par du composite 100 % recyclé, made in France</h1>
     <p>Tuteurs, piquets, poteaux et planches en plastique recyclé : imputrescibles, sans entretien, garantis 10 ans et recyclables à 100 %.</p>
     <div class="actions">
       <a class="btn" href="/devis/">Demander un devis</a>
       <a class="btn sec" href="/points-de-vente/">Trouver un point de vente</a>
+      <a class="btn sec" href={site.catalogue} download>Catalogue 2026 (PDF)</a>
     </div>
-  </div></div>
+  </div><img class="visuel" src="/images/banc-serpentin.jpg" alt="Banc REPLACE en composite recyclé" /></div></div>
 
   <section><div class="wrap">
     <h2>Nos produits</h2>
@@ -29,10 +31,17 @@ const actus = (await getCollection('actualites')).sort((a, b) => +b.data.date - 
     </div>
   </div></section>
 
+  <section><div class="wrap">
+    <h2>Mobilier, aménagement et TP</h2>
+    <p>Bancs, tables de pique-nique, composteurs, bacs à fleurs, ganivelles, bornes et jalonneurs : une gamme complète de produits finis en IPRA®.</p>
+    <div class="galerie">{realisations.slice(0, 4).map((r) => <figure><img src={r.image} alt={r.legende} loading="lazy" /><figcaption>{r.legende}</figcaption></figure>)}</div>
+    <div class="actions"><a class="btn" href="/gamme/">Voir toute la gamme</a></div>
+  </div></section>
+
   <section class="alt" id="applications"><div class="wrap">
     <h2>Pour quels usages ?</h2>
     <div class="grille">
-      {site.applications.map((a) => (<div class="carte"><h3>{a.titre}</h3><p>{a.texte}</p><a href={`/devis/?usage=${encodeURIComponent(a.titre)}`}>Devis pour cet usage →</a></div>))}
+      {site.applications.map((a) => (<div class="carte"><img src={a.image} alt={a.titre} loading="lazy" style="aspect-ratio:4/3;object-fit:cover" /><h3>{a.titre}</h3><p>{a.texte}</p><a href={`/devis/?usage=${encodeURIComponent(a.titre)}`}>Devis pour cet usage →</a></div>))}
     </div>
   </div></section>
 

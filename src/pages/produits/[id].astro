@@ -30,5 +30,6 @@ const { Content } = await render(p);
     <div><h2>Caractéristiques</h2><ul>{p.data.caracteristiques.map((c) => <li>{c}</li>)}</ul></div>
     {p.data.distinctions.length > 0 && <div><h2>Distinctions</h2><ul>{p.data.distinctions.map((d) => <li>{d}</li>)}</ul></div>}
   </div></section>
-  <section><div class="wrap"><Content /></div></section>
+  {p.data.galerie.length > 0 && <section><div class="wrap"><h2>En situation</h2><div class="galerie">{p.data.galerie.map((g) => <figure><img src={g} alt={p.data.titre} loading="lazy" /></figure>)}</div></div></section>}
+  <section><div class="wrap"><Content /><p><a href="/catalogues/catalogue-applications-2026.pdf" download>Télécharger le catalogue 2026 (PDF)</a></p></div></section>
 </Base>
