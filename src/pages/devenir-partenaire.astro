@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base titre="Devenir partenaire">
+  <section><div class="wrap">
+    <h1>Devenir partenaire</h1>
+    <p>Distributeurs, fabricants, acteurs de l'économie circulaire : distribuez nos profilés certifiés Origine France Garantie, intégrez-les dans vos fabrications ou co-développez une solution avec nous.</p>
+    <form method="post" action="/api/formulaire">
+      <input type="hidden" name="formulaire" value="partenaire" />
+      <label>Type de partenariat<select name="partenariat"><option>Distribuer les produits</option><option>Intégrer les profilés dans mes fabrications</option><option>Co-développer une solution</option></select></label>
+      <div class="deux"><label>Nom et prénom<input name="nom" required /></label><label>Structure<input name="societe" required /></label></div>
+      <div class="deux"><label>Fonction<input name="fonction" /></label><label>Type<select name="type_structure"><option>Entreprise</option><option>Organisme public</option><option>Autre</option></select></label></div>
+      <div class="deux"><label>E-mail<input type="email" name="email" required /></label><label>Téléphone<input name="telephone" /></label></div>
+      <label>Votre projet<textarea name="message" rows="5" required></textarea></label>
+      <label style="font-weight:400;display:flex;gap:8px;align-items:start"><input type="checkbox" required /> J'accepte que REPLACE utilise ces informations pour répondre à ma demande.</label>
+      <button class="btn" type="submit">Envoyer</button>
+    </form>
+  </div></section>
+</Base>

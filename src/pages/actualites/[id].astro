@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  return (await getCollection('actualites')).map((a) => ({ params: { id: a.id }, props: { a } }));
+}
+const { a } = Astro.props;
+const { Content } = await render(a);
+---
+<Base titre={a.data.titre} description={a.data.resume}>
+  <section><div class="wrap" style="max-width:760px">
+    <small>{a.data.date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</small>
+    <h1>{a.data.titre}</h1>
+    {a.data.image && <img src={a.data.image} alt="" />}
+    <Content />
+    <p><a href="/actualites/">← Toutes les actualités</a></p>
+  </div></section>
+</Base>

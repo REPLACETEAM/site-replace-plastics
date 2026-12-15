@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base titre="Contact">
+  <section><div class="wrap">
+    <h1>Contact</h1>
+    <p>{site.adresse}<br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+    <p>Pour un prix, le plus rapide est la <a href="/devis/">demande de devis</a>.</p>
+    <form method="post" action="/api/formulaire">
+      <input type="hidden" name="formulaire" value="contact" />
+      <div class="deux"><label>Nom<input name="nom" required /></label><label>E-mail<input type="email" name="email" required /></label></div>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn" type="submit">Envoyer</button>
+    </form>
+  </div></section>
+</Base>

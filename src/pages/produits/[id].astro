@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const produits = await getCollection('produits');
+  return produits.map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+---
+<Base titre={p.data.titre} description={p.data.accroche}>
+  <section><div class="wrap deux" style="align-items:start">
+    <img src={p.data.image} alt={p.data.titre} style="background:var(--gris-clair);border-radius:12px" />
+    <div>
+      <h1>{p.data.titre}</h1>
+      <p style="font-size:18px">{p.data.accroche}</p>
+      <table>
+        <thead><tr><th>Section</th><th>Longueurs</th></tr></thead>
+        <tbody>{p.data.sections.map((s) => <tr><td>{s.section}</td><td>{s.longueurs}</td></tr>)}</tbody>
+      </table>
+      <p><strong>Couleur :</strong> {p.data.couleurs}</p>
+      <div class="actions">
+        <a class="btn" href={`/devis/?produit=${encodeURIComponent(p.data.titre)}`}>Demander un devis</a>
+        <a class="btn sec" href="/points-de-vente/">Où acheter</a>
+      </div>
+    </div>
+  </div></section>
+  <section class="alt"><div class="wrap grille">
+    <div><h2>Usages</h2><ul>{p.data.usages.map((u) => <li>{u}</li>)}</ul></div>
+    <div><h2>Caractéristiques</h2><ul>{p.data.caracteristiques.map((c) => <li>{c}</li>)}</ul></div>
+    {p.data.distinctions.length > 0 && <div><h2>Distinctions</h2><ul>{p.data.distinctions.map((d) => <li>{d}</li>)}</ul></div>}
+  </div></section>
+  <section><div class="wrap"><Content /></div></section>
+</Base>

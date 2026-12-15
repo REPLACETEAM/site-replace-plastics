@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const produits = (await getCollection('produits')).sort((a, b) => a.data.ordre - b.data.ordre);
+---
+<Base titre="Nos produits">
+  <section><div class="wrap">
+    <h1>Nos produits</h1>
+    <p>Tous nos profilés sont en composite circulaire 100 % recyclé, fabriqués en France. Formats et couleurs spécifiques sur demande.</p>
+    <div class="grille">
+      {produits.map((p) => (
+        <a class="carte" href={`/produits/${p.id}/`} style="text-decoration:none;color:inherit">
+          <img src={p.data.image} alt={p.data.titre} loading="lazy" />
+          <h3>{p.data.titre}</h3><p>{p.data.accroche}</p>
+        </a>
+      ))}
+    </div>
+  </div></section>
+</Base>

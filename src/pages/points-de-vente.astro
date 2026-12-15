@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import { pointsDeVente } from '../data/points-de-vente';
+import departements from '../data/departements.json';
+const pdv = pointsDeVente();
+const marches = [
+  { code: 'MAGASINS', libelle: 'Magasins (jardineries, bricolage)' },
+  { code: 'AGRICULTURE', libelle: 'Agriculture et viticulture' },
+  { code: 'AMENAGEMENT', libelle: 'Mobilier urbain et aménagement' },
+  { code: 'TP-BTP', libelle: 'TP / BTP' },
+  { code: 'EN LIGNE', libelle: 'En ligne' },
+];
+const donnees = pdv.map((p) => ({ ...p, depNom: (departements as any)[p.departement]?.nom ?? '' }));
+---
+<Base titre="Où acheter nos produits" description="Plus de 150 points de vente REPLACE en France : jardineries, magasins de bricolage, distributeurs agricoles et vente en ligne.">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+  <section><div class="wrap">
+    <h1>Où acheter nos produits</h1>
+    <p>{pdv.length} points de vente en France. Tapez votre numéro de département ou le nom d'une ville, ou cliquez sur la carte.</p>
+    <div id="carte"></div>
+    <div class="filtres" id="filtres">
+      <button class="on" data-m="">Tous</button>
+      {marches.map((m) => <button data-m={m.code}>{m.libelle}</button>)}
+    </div>
+    <input id="recherche" placeholder="Département (ex. 51) ou ville (ex. Reims, Bordeaux)" style="width:100%;margin-bottom:16px" />
+    <p id="compte"></p>
+    <div class="pdv" id="liste"></div>
+    <p style="margin-top:24px">Votre magasin ne référence pas encore REPLACE ? <a href="/devenir-partenaire/">Devenez revendeur</a> ou <a href="/devis/">demandez un devis direct</a>.</p>
+  </div></section>
+  <script is:inline src="/vendor/leaflet/leaflet.js"></script>
+  <script define:vars={{ donnees, departements }} is:inline>
+    let marche = '', texte = '';
+    const norm = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const liste = document.getElementById('liste'), compte = document.getElementById('compte');
+    function filtre() {
+      const t = norm(texte).trim();
+      return donnees.filter((p) => (!marche || p.marche === marche) && (!t || p.departement === t.padStart(2, '0') || p.departement === t || norm(p.nom + ' ' + p.ville + ' ' + p.depNom + ' ' + p.region).includes(t)));
+    }
+    function affiche() {
+      const r = filtre();
+      compte.textContent = r.length + ' point(s) de vente';
+      liste.innerHTML = r.map((p) => `<div><strong>${p.nom}</strong><br><small>${[p.type, p.departement ? p.departement + ' ' + p.depNom : '', p.region].filter(Boolean).join(' · ')}</small>${p.site_web ? `<br><a href="${p.site_web}">Site web</a>` : ''}</div>`).join('');
+    }
+    document.querySelectorAll('#filtres button').forEach((b) => b.onclick = () => {
+      document.querySelectorAll('#filtres button').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on'); marche = b.dataset.m; affiche();
+    });
+    document.getElementById('recherche').oninput = (e) => { texte = e.target.value; affiche(); };
+    affiche();
+    // Carte : un cercle par département (taille = nombre de points) ; un repère précis si lat/lon renseignés.
+    const carte = L.map('carte', { scrollWheelZoom: false }).setView([46.6, 2.4], 5);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap' }).addTo(carte);
+    const parDep = {};
+    donnees.forEach((p) => { if (p.lat && p.lon) { L.marker([+p.lat, +p.lon]).bindPopup(`<strong>${p.nom}</strong><br>${p.adresse || ''}`).addTo(carte); } else if (p.departement) { parDep[p.departement] = (parDep[p.departement] || 0) + 1; } });
+    Object.entries(parDep).forEach(([d, n]) => {
+      const c = departements[d]; if (!c) return;
+      L.circleMarker([c.lat, c.lon], { radius: 6 + n * 1.5, color: '#2f6b3a', fillOpacity: 0.5 })
+        .bindTooltip(`${c.nom} : ${n} point(s) de vente`).on('click', () => { document.getElementById('recherche').value = d; texte = d; affiche(); liste.scrollIntoView({ behavior: 'smooth' }); }).addTo(carte);
+    });
+  </script>
+</Base>

@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base titre="Mentions légales">
+  <section><div class="wrap"><h1>Mentions légales et confidentialité</h1><p class="note">À reprendre depuis la page actuelle du site avant la mise en ligne.</p><p>{site.nom}, {site.adresse}. Contact : {site.email}.</p></div></section>
+</Base>

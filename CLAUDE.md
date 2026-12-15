@@ -1,0 +1,24 @@
+# Site REPLACE : guide pour Claude et pour l'équipe commerciale
+
+Site statique Astro, hébergé sur Cloudflare. Tout le contenu est dans des fichiers texte :
+
+| Contenu | Fichier |
+| --- | --- |
+| Points de vente | `src/data/points-de-vente.csv` (séparateur `;`) |
+| Produits | `src/content/produits/<nom>.md` (une fiche par produit) |
+| Actualités | `src/content/actualites/AAAA-MM-<titre>.md` |
+| Chiffres clés, labels, adresse, applications | `src/data/site.ts` |
+| Redirections des anciennes adresses | `public/_redirects` |
+
+## Règles
+- Écrire en français, ton sobre, phrases courtes. Ne jamais inventer un chiffre, un prix, une date ou une récompense.
+- Ne jamais modifier les CGV, les prix ou les mentions légales sans demande explicite.
+- Toujours lancer `npm run build` : il doit réussir avant de proposer la modification.
+- Toujours travailler sur une branche et ouvrir une pull request : Cloudflare crée un lien d'aperçu ; la mise en ligne se fait quand la personne valide (fusion).
+
+## Tâches courantes
+- **Ajouter un point de vente** : une ligne dans le CSV. Colonnes : `marche` (MAGASINS, AGRICULTURE, AMENAGEMENT, TP-BTP, EN LIGNE), `departement` (2 chiffres, ex. 08), `nom` (MAJUSCULES, « ENSEIGNE – VILLE »), `type`, `region`, `adresse`, `code_postal`, `ville`, `lat`, `lon`, `site_web`. Si l'adresse est connue, renseigner `lat`/`lon` (géocodage via api-adresse.data.gouv.fr) : le point apparaît alors précisément sur la carte.
+- **Retirer un point de vente** : supprimer sa ligne, et le dire dans le résumé.
+- **Mettre à jour la liste complète** à partir d'un fichier Excel du commercial : comparer, puis lister ajouts, retraits et corrections avant de modifier.
+- **Nouvelle actualité** : créer un fichier avec `titre`, `date`, `resume`, puis le texte. À partir d'une photo + 3 lignes, ou d'un post LinkedIn.
+- **Nouveau produit / format** : modifier ou créer la fiche dans `src/content/produits/`.

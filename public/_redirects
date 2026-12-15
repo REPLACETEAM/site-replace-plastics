@@ -1,0 +1,19 @@
+# Anciennes adresses WordPress -> nouvelles adresses (garde le référencement Google)
+/wordpress/*            /:splat                301
+/nos-produits/          /produits/             301
+/tuteurs-et-piquets/    /produits/tuteurs-et-piquets/ 301
+/poteaux/               /produits/poteaux/     301
+/planches/              /produits/planches/    301
+/nos-points-de-ventes/  /points-de-vente/      301
+/actu/                  /actualites/           301
+/les-applications/      /#applications         301
+/agriculture/           /#applications         301
+/amenagement/           /#applications         301
+/transport-et-logistique/ /#applications       301
+/signaletique/          /#applications         301
+/qui-sommes-nous/       /                      301
+/lentreprise/           /                      301
+/nos-valeurs/           /                      301
+/lequipe/               /                      301
+/nos-realisations/      /                      301
+/politique-de-confidentialite/ /mentions-legales/ 301

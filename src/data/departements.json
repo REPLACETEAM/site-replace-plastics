@@ -1,0 +1,487 @@
+{
+"01": {
+"nom": "Ain",
+"lat": 46.1003,
+"lon": 5.3483
+},
+"02": {
+"nom": "Aisne",
+"lat": 49.5613,
+"lon": 3.5596
+},
+"03": {
+"nom": "Allier",
+"lat": 46.3934,
+"lon": 3.1878
+},
+"04": {
+"nom": "Alpes-de-Haute-Provence",
+"lat": 44.1063,
+"lon": 6.2451
+},
+"05": {
+"nom": "Hautes-Alpes",
+"lat": 44.6637,
+"lon": 6.2646
+},
+"06": {
+"nom": "Alpes-Maritimes",
+"lat": 43.939,
+"lon": 7.1167
+},
+"07": {
+"nom": "Ardèche",
+"lat": 44.7533,
+"lon": 4.4261
+},
+"08": {
+"nom": "Ardennes",
+"lat": 49.6164,
+"lon": 4.6402
+},
+"09": {
+"nom": "Ariège",
+"lat": 42.9213,
+"lon": 1.5036
+},
+"10": {
+"nom": "Aube",
+"lat": 48.3045,
+"lon": 4.1609
+},
+"11": {
+"nom": "Aude",
+"lat": 43.1035,
+"lon": 2.4122
+},
+"12": {
+"nom": "Aveyron",
+"lat": 44.2813,
+"lon": 2.6778
+},
+"13": {
+"nom": "Bouches-du-Rhône",
+"lat": 43.543,
+"lon": 5.0854
+},
+"14": {
+"nom": "Calvados",
+"lat": 49.1001,
+"lon": -0.3608
+},
+"15": {
+"nom": "Cantal",
+"lat": 45.0518,
+"lon": 2.6688
+},
+"16": {
+"nom": "Charente",
+"lat": 45.7187,
+"lon": 0.2024
+},
+"17": {
+"nom": "Charente-Maritime",
+"lat": 45.7712,
+"lon": -0.6506
+},
+"18": {
+"nom": "Cher",
+"lat": 47.0657,
+"lon": 2.4923
+},
+"19": {
+"nom": "Corrèze",
+"lat": 45.3577,
+"lon": 1.8774
+},
+"21": {
+"nom": "Côte-d'Or",
+"lat": 47.426,
+"lon": 4.7723
+},
+"22": {
+"nom": "Côtes-d'Armor",
+"lat": 48.4405,
+"lon": -2.8655
+},
+"23": {
+"nom": "Creuse",
+"lat": 46.0903,
+"lon": 2.018
+},
+"24": {
+"nom": "Dordogne",
+"lat": 45.105,
+"lon": 0.7412
+},
+"25": {
+"nom": "Doubs",
+"lat": 47.1656,
+"lon": 6.3628
+},
+"26": {
+"nom": "Drôme",
+"lat": 44.6793,
+"lon": 5.1633
+},
+"27": {
+"nom": "Eure",
+"lat": 49.1143,
+"lon": 0.9964
+},
+"28": {
+"nom": "Eure-et-Loir",
+"lat": 48.3883,
+"lon": 1.3698
+},
+"29": {
+"nom": "Finistère",
+"lat": 48.2605,
+"lon": -4.0582
+},
+"2A": {
+"nom": "Corse-du-Sud",
+"lat": 41.8636,
+"lon": 8.9893
+},
+"2B": {
+"nom": "Haute-Corse",
+"lat": 42.3946,
+"lon": 9.2069
+},
+"30": {
+"nom": "Gard",
+"lat": 43.9936,
+"lon": 4.1803
+},
+"31": {
+"nom": "Haute-Garonne",
+"lat": 43.3589,
+"lon": 1.1733
+},
+"32": {
+"nom": "Gers",
+"lat": 43.6927,
+"lon": 0.4529
+},
+"33": {
+"nom": "Gironde",
+"lat": 44.8247,
+"lon": -0.5751
+},
+"34": {
+"nom": "Hérault",
+"lat": 43.5792,
+"lon": 3.3681
+},
+"35": {
+"nom": "Ille-et-Vilaine",
+"lat": 48.1512,
+"lon": -1.6336
+},
+"36": {
+"nom": "Indre",
+"lat": 46.7782,
+"lon": 1.5766
+},
+"37": {
+"nom": "Indre-et-Loire",
+"lat": 47.2583,
+"lon": 0.691
+},
+"38": {
+"nom": "Isère",
+"lat": 45.2638,
+"lon": 5.5749
+},
+"39": {
+"nom": "Jura",
+"lat": 46.7298,
+"lon": 5.6976
+},
+"40": {
+"nom": "Landes",
+"lat": 43.9658,
+"lon": -0.7837
+},
+"41": {
+"nom": "Loir-et-Cher",
+"lat": 47.6169,
+"lon": 1.4289
+},
+"42": {
+"nom": "Loire",
+"lat": 45.7276,
+"lon": 4.1653
+},
+"43": {
+"nom": "Haute-Loire",
+"lat": 45.1277,
+"lon": 3.8064
+},
+"44": {
+"nom": "Loire-Atlantique",
+"lat": 47.3627,
+"lon": -1.6789
+},
+"45": {
+"nom": "Loiret",
+"lat": 47.9125,
+"lon": 2.3443
+},
+"46": {
+"nom": "Lot",
+"lat": 44.6249,
+"lon": 1.6053
+},
+"47": {
+"nom": "Lot-et-Garonne",
+"lat": 44.3674,
+"lon": 0.4606
+},
+"48": {
+"nom": "Lozère",
+"lat": 44.5172,
+"lon": 3.4991
+},
+"49": {
+"nom": "Maine-et-Loire",
+"lat": 47.3905,
+"lon": -0.559
+},
+"50": {
+"nom": "Manche",
+"lat": 49.0814,
+"lon": -1.3294
+},
+"51": {
+"nom": "Marne",
+"lat": 48.9496,
+"lon": 4.2392
+},
+"52": {
+"nom": "Haute-Marne",
+"lat": 48.1099,
+"lon": 5.2254
+},
+"53": {
+"nom": "Mayenne",
+"lat": 48.1473,
+"lon": -0.6567
+},
+"54": {
+"nom": "Meurthe-et-Moselle",
+"lat": 48.7881,
+"lon": 6.1622
+},
+"55": {
+"nom": "Meuse",
+"lat": 48.9916,
+"lon": 5.3813
+},
+"56": {
+"nom": "Morbihan",
+"lat": 47.8544,
+"lon": -2.8052
+},
+"57": {
+"nom": "Moselle",
+"lat": 49.0376,
+"lon": 6.6603
+},
+"58": {
+"nom": "Nièvre",
+"lat": 47.1156,
+"lon": 3.5043
+},
+"59": {
+"nom": "Nord",
+"lat": 50.4487,
+"lon": 3.2163
+},
+"60": {
+"nom": "Oise",
+"lat": 49.4101,
+"lon": 2.4257
+},
+"61": {
+"nom": "Orne",
+"lat": 48.623,
+"lon": 0.1275
+},
+"62": {
+"nom": "Pas-de-Calais",
+"lat": 50.4932,
+"lon": 2.2879
+},
+"63": {
+"nom": "Puy-de-Dôme",
+"lat": 45.726,
+"lon": 3.1404
+},
+"64": {
+"nom": "Pyrénées-Atlantiques",
+"lat": 43.2564,
+"lon": -0.7588
+},
+"65": {
+"nom": "Hautes-Pyrénées",
+"lat": 43.0516,
+"lon": 0.1661
+},
+"66": {
+"nom": "Pyrénées-Orientales",
+"lat": 42.5999,
+"lon": 2.52
+},
+"67": {
+"nom": "Bas-Rhin",
+"lat": 48.6714,
+"lon": 7.5522
+},
+"68": {
+"nom": "Haut-Rhin",
+"lat": 47.8593,
+"lon": 7.2734
+},
+"69": {
+"nom": "Rhône",
+"lat": 45.8713,
+"lon": 4.6411
+},
+"70": {
+"nom": "Haute-Saône",
+"lat": 47.6414,
+"lon": 6.0874
+},
+"71": {
+"nom": "Saône-et-Loire",
+"lat": 46.6448,
+"lon": 4.5432
+},
+"72": {
+"nom": "Sarthe",
+"lat": 47.9949,
+"lon": 0.2231
+},
+"73": {
+"nom": "Savoie",
+"lat": 45.4779,
+"lon": 6.4429
+},
+"74": {
+"nom": "Haute-Savoie",
+"lat": 46.035,
+"lon": 6.428
+},
+"75": {
+"nom": "Paris",
+"lat": 48.8563,
+"lon": 2.3439
+},
+"76": {
+"nom": "Seine-Maritime",
+"lat": 49.6553,
+"lon": 1.0272
+},
+"77": {
+"nom": "Seine-et-Marne",
+"lat": 48.6275,
+"lon": 2.934
+},
+"78": {
+"nom": "Yvelines",
+"lat": 48.8154,
+"lon": 1.8416
+},
+"79": {
+"nom": "Deux-Sèvres",
+"lat": 46.557,
+"lon": -0.3181
+},
+"80": {
+"nom": "Somme",
+"lat": 49.9582,
+"lon": 2.2761
+},
+"81": {
+"nom": "Tarn",
+"lat": 43.7856,
+"lon": 2.1656
+},
+"82": {
+"nom": "Tarn-et-Garonne",
+"lat": 44.086,
+"lon": 1.2811
+},
+"83": {
+"nom": "Var",
+"lat": 43.4442,
+"lon": 6.2443
+},
+"84": {
+"nom": "Vaucluse",
+"lat": 43.9939,
+"lon": 5.1854
+},
+"85": {
+"nom": "Vendée",
+"lat": 46.6727,
+"lon": -1.2877
+},
+"86": {
+"nom": "Vienne",
+"lat": 46.5649,
+"lon": 0.459
+},
+"87": {
+"nom": "Haute-Vienne",
+"lat": 45.8925,
+"lon": 1.2339
+},
+"88": {
+"nom": "Vosges",
+"lat": 48.1961,
+"lon": 6.3808
+},
+"89": {
+"nom": "Yonne",
+"lat": 47.8401,
+"lon": 3.5631
+},
+"90": {
+"nom": "Territoire de Belfort",
+"lat": 47.6321,
+"lon": 6.9272
+},
+"91": {
+"nom": "Essonne",
+"lat": 48.522,
+"lon": 2.2428
+},
+"92": {
+"nom": "Hauts-de-Seine",
+"lat": 48.8482,
+"lon": 2.2455
+},
+"93": {
+"nom": "Seine-Saint-Denis",
+"lat": 48.9175,
+"lon": 2.4779
+},
+"94": {
+"nom": "Val-de-Marne",
+"lat": 48.777,
+"lon": 2.4683
+},
+"95": {
+"nom": "Val-d'Oise",
+"lat": 49.0829,
+"lon": 2.1307
+},
+"971": {
+"nom": "Guadeloupe",
+"lat": 16.25,
+"lon": -61.58
+}
+}

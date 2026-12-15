@@ -1,0 +1,40 @@
+# Configuration de l'éditeur visuel Pages CMS (https://pagescms.org), gratuit, branché sur le dépôt GitHub.
+media:
+  input: public/images
+  output: /images
+content:
+  - name: actualites
+    label: Actualités
+    type: collection
+    path: src/content/actualites
+    fields:
+      - { name: titre, label: Titre, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: resume, label: Résumé, type: text, required: true }
+      - { name: image, label: Image, type: image }
+      - { name: body, label: Texte, type: rich-text }
+  - name: produits
+    label: Produits
+    type: collection
+    path: src/content/produits
+    fields:
+      - { name: titre, label: Titre, type: string, required: true }
+      - { name: ordre, label: Ordre d'affichage, type: number }
+      - { name: accroche, label: Accroche, type: text }
+      - { name: image, label: Image, type: string }
+      - name: sections
+        label: Sections disponibles
+        type: object
+        list: true
+        fields:
+          - { name: section, label: Section, type: string }
+          - { name: longueurs, label: Longueurs, type: string }
+      - { name: couleurs, label: Couleurs, type: string }
+      - { name: usages, label: Usages, type: string, list: true }
+      - { name: caracteristiques, label: Caractéristiques, type: string, list: true }
+      - { name: distinctions, label: Distinctions, type: string, list: true }
+      - { name: body, label: Texte complémentaire, type: rich-text }
+  - name: points-de-vente
+    label: Points de vente (CSV)
+    type: file
+    path: src/data/points-de-vente.csv

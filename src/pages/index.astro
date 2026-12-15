@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../data/site';
+const produits = (await getCollection('produits')).sort((a, b) => a.data.ordre - b.data.ordre);
+const actus = (await getCollection('actualites')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
+---
+<Base>
+  <div class="hero"><div class="wrap">
+    <h1>Remplacez le bois et le plastique vierge par du composite 100 % recyclé, made in France</h1>
+    <p>Tuteurs, piquets, poteaux et planches en plastique recyclé : imputrescibles, sans entretien, garantis 10 ans et recyclables à 100 %.</p>
+    <div class="actions">
+      <a class="btn" href="/devis/">Demander un devis</a>
+      <a class="btn sec" href="/points-de-vente/">Trouver un point de vente</a>
+    </div>
+  </div></div>
+
+  <section><div class="wrap">
+    <h2>Nos produits</h2>
+    <div class="grille">
+      {produits.map((p) => (
+        <a class="carte" href={`/produits/${p.id}/`} style="text-decoration:none;color:inherit">
+          <img src={p.data.image} alt={p.data.titre} loading="lazy" />
+          <h3>{p.data.titre}</h3>
+          <p>{p.data.accroche}</p>
+          <small>Sections : {p.data.sections.map((s) => s.section).join(' · ')}</small>
+        </a>
+      ))}
+    </div>
+  </div></section>
+
+  <section class="alt" id="applications"><div class="wrap">
+    <h2>Pour quels usages ?</h2>
+    <div class="grille">
+      {site.applications.map((a) => (<div class="carte"><h3>{a.titre}</h3><p>{a.texte}</p><a href={`/devis/?usage=${encodeURIComponent(a.titre)}`}>Devis pour cet usage →</a></div>))}
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>REPLACE en chiffres</h2>
+    <div class="grille">
+      {site.chiffres.map((c) => (<div><div class="chiffre">{c.valeur}</div>{c.libelle}</div>))}
+    </div>
+    <h2 style="margin-top:40px">Labels et récompenses</h2>
+    <div class="labels">{site.labels.map((l) => <span>{l}</span>)}</div>
+  </div></section>
+
+  <section class="alt"><div class="wrap">
+    <h2>Actualités</h2>
+    <div class="grille">
+      {actus.map((a) => (<a class="carte" href={`/actualites/${a.id}/`} style="text-decoration:none;color:inherit"><small>{a.data.date.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}</small><h3>{a.data.titre}</h3><p>{a.data.resume}</p></a>))}
+    </div>
+  </div></section>
+</Base>
