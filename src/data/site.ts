@@ -8,6 +8,9 @@ export const site = {
   telephone: '07 45 29 62 44',
   catalogue: '/catalogues/catalogue-applications-2026.pdf',
   logo: 'https://replace-plastics.com/wp-content/uploads/2023/09/1.png',
+  // Clé publique (« site key ») de Cloudflare Turnstile, l'anti-robot des formulaires. Vide = Turnstile désactivé.
+  // La clé secrète correspondante se met dans Cloudflare, variable TURNSTILE_SECRET (jamais ici).
+  turnstileSiteKey: '',
   linkedin: 'https://www.linkedin.com/company/replace-plastics/',
   cgv: 'https://replace-plastics.com/wp-content/uploads/2026/04/CGV-REPLACE-B-to-B-et-Distributeurs-v2026.pdf',
   chiffres: [

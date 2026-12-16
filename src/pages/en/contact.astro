@@ -1,4 +1,5 @@
 ---
+import AntiSpam from '../../components/AntiSpam.astro';
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { site } from '../../data/site';
@@ -32,7 +33,7 @@ const produits = (await getCollection('produitsEn')).sort((a, b) => a.data.ordre
         <label>Country<input name="pays" required /></label>
       </div>
       <label>Message<textarea name="message" rows="5" required></textarea></label>
-      <label style="font-weight:400;display:flex;gap:8px;align-items:start"><input type="checkbox" required /> I agree that REPLACE may use this information to answer my request.</label>
+      <AntiSpam lang="en" />
       <button class="btn" type="submit">Send</button>
     </form>
   </div></section>

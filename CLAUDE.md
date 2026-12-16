@@ -15,12 +15,19 @@ Site statique Astro, hébergé sur Cloudflare. Tout le contenu est dans des fich
 | Photos | `public/images/` (JPG, 1600 px max) |
 | Catalogue PDF | `public/catalogues/` |
 | Redirections des anciennes adresses | `public/_redirects` |
+| Mentions légales, politique de confidentialité (RGPD) | `src/pages/mentions-legales.astro`, `src/pages/politique-de-confidentialite.astro` |
+| Anti-robot et mention RGPD sous les formulaires | `src/components/AntiSpam.astro` ; clé publique Turnstile dans `src/data/site.ts` |
+| En-têtes de sécurité (CSP...) | `public/_headers` |
+| Réception des formulaires | `worker/index.js` |
 
 ## Règles
 - Écrire en français, ton sobre, phrases courtes. Ne jamais inventer un chiffre, un prix, une date ou une récompense.
 - Ne jamais modifier les CGV, les prix ou les mentions légales sans demande explicite.
 - Toujours lancer `npm run build` : il doit réussir avant de proposer la modification.
 - Toujours travailler sur une branche et ouvrir une pull request : Cloudflare crée un lien d'aperçu ; la mise en ligne se fait quand la personne valide (fusion).
+
+- Sécurité : ne pas ajouter de script, police, vidéo ou outil externe sans l'autoriser dans `public/_headers` (sinon il est bloqué) et sans vérifier qu'il ne dépose pas de cookie (sinon il faut un bandeau de consentement). Pour les statistiques, utiliser Cloudflare Web Analytics (sans cookie). Pas de script écrit directement dans les pages : le mettre dans `public/js/`.
+- Tout nouveau formulaire doit contenir `<AntiSpam />` et ses champs doivent être ajoutés à la liste `CHAMPS` de `worker/index.js`.
 
 ## Tâches courantes
 - **Ajouter un point de vente** : une ligne dans le CSV. Colonnes : `marche` (MAGASINS, AGRICULTURE, AMENAGEMENT, TP-BTP, EN LIGNE), `departement` (2 chiffres, ex. 08), `nom` (MAJUSCULES, « ENSEIGNE – VILLE »), `type`, `region`, `adresse`, `code_postal`, `ville`, `lat`, `lon`, `site_web`. Si l'adresse est connue, renseigner `lat`/`lon` (géocodage via api-adresse.data.gouv.fr) : le point apparaît alors précisément sur la carte.

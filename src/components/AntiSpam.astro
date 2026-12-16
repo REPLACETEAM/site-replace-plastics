@@ -1,0 +1,24 @@
+---
+// Protection anti-robot et mention d'information RGPD, à placer à la fin de chaque formulaire.
+// - Un champ piège invisible (les robots le remplissent, pas les humains).
+// - Cloudflare Turnstile, si la clé publique est renseignée dans src/data/site.ts.
+import { site } from '../data/site';
+const { lang = 'fr' } = Astro.props;
+const en = lang === 'en';
+---
+<div class="piege" aria-hidden="true">
+  <label>Ne pas remplir<input name="site_internet" tabindex="-1" autocomplete="off" /></label>
+</div>
+{site.turnstileSiteKey && (
+  <>
+    <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey} data-language={en ? 'en' : 'fr'}></div>
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  </>
+)}
+<p class="rgpd">
+  {en ? (
+    <>REPLACE uses this information only to answer your request and follow up on it. It is kept for 3 years after our last contact. You can access, correct or delete your data at any time by writing to <a href={`mailto:${site.email}`}>{site.email}</a>. More in our <a href="/politique-de-confidentialite/">privacy policy</a> (in French).</>
+  ) : (
+    <>Les informations saisies servent uniquement à REPLACE pour répondre à votre demande et en assurer le suivi commercial. Elles sont conservées 3 ans après notre dernier échange. Vous pouvez y accéder, les corriger ou les faire supprimer en écrivant à <a href={`mailto:${site.email}`}>{site.email}</a>. En savoir plus : <a href="/politique-de-confidentialite/">politique de confidentialité</a>.</>
+  )}
+</p>

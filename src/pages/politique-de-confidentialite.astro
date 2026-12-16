@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base titre="Politique de confidentialité" description="Comment REPLACE traite les données personnelles envoyées par le site, et vos droits (RGPD).">
+  <section><div class="wrap legal">
+    <h1>Politique de confidentialité</h1>
+    <p>Dernière mise à jour : décembre 2026.</p>
+    <p>Cette page explique quelles données personnelles REPLACE recueille sur ce site, pourquoi, combien de temps elle les garde et comment exercer vos droits, conformément au Règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés.</p>
+
+    <h2>1. Responsable du traitement</h2>
+    <p>REPLACE SAS, 86 rue aux Arènes, 57000 Metz (RCS Metz B 878 596 246), représentée par son représentant légal.<br />
+    Contact pour toute question sur vos données : <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+    <h2>2. Données recueillies</h2>
+    <p>Nous ne recueillons que ce que vous saisissez dans nos formulaires (demande de devis, contact, devenir partenaire) :</p>
+    <ul>
+      <li>identité : nom et prénom, fonction ;</li>
+      <li>coordonnées : e-mail, téléphone, société ou structure, code postal de livraison, pays ;</li>
+      <li>votre besoin : produit, usage, format, quantité, message.</li>
+    </ul>
+    <p>Le site ne comporte ni compte client, ni paiement en ligne, ni lettre d'information. Merci de ne pas indiquer de données sensibles (santé, opinions...) dans vos messages.</p>
+
+    <h2>3. Pourquoi et sur quelle base</h2>
+    <table>
+      <thead><tr><th>Finalité</th><th>Base légale</th></tr></thead>
+      <tbody>
+        <tr><td>Répondre à votre demande de devis, de contact ou de partenariat</td><td>Mesures précontractuelles prises à votre demande (art. 6.1.b du RGPD)</td></tr>
+        <tr><td>Assurer le suivi commercial de la demande (relances, propositions liées à votre besoin)</td><td>Intérêt légitime de REPLACE à développer son activité auprès des professionnels (art. 6.1.f)</td></tr>
+        <tr><td>Protéger le site et les formulaires contre les robots et les abus</td><td>Intérêt légitime de REPLACE à sécuriser son site (art. 6.1.f)</td></tr>
+      </tbody>
+    </table>
+    <p>Vos données ne sont ni vendues, ni louées, ni utilisées pour de la publicité ciblée.</p>
+
+    <h2>4. Destinataires</h2>
+    <p>Vos demandes sont lues par l'équipe commerciale de REPLACE. Pour faire fonctionner le site, nous faisons appel à des prestataires techniques qui agissent sur nos instructions :</p>
+    <ul>
+      <li><strong>Cloudflare, Inc.</strong> (États-Unis) : hébergement du site, protection anti-robot Turnstile ;</li>
+      <li><strong>Resend</strong> (États-Unis) : acheminement par e-mail des formulaires vers notre messagerie ;</li>
+      <li><strong>OVHcloud</strong> (France) : notre messagerie, où les demandes sont reçues.</li>
+    </ul>
+    <p>Certains de ces prestataires sont situés aux États-Unis. Ces transferts sont encadrés par des garanties prévues par le RGPD : certification au Data Privacy Framework UE-États-Unis ou clauses contractuelles types de la Commission européenne. <span class="a-completer">[À vérifier par REPLACE : garantie retenue pour Resend.]</span></p>
+
+    <h2>5. Durée de conservation</h2>
+    <ul>
+      <li>Demande sans suite : 3 ans après notre dernier échange, puis suppression.</li>
+      <li>Si vous devenez client : pendant toute la relation commerciale, puis le temps imposé par les obligations comptables et légales.</li>
+    </ul>
+
+    <h2>6. Cookies et traceurs</h2>
+    <p>Ce site <strong>ne dépose aucun cookie</strong> de mesure d'audience, de publicité ou de réseau social. C'est pourquoi aucun bandeau de consentement ne s'affiche.</p>
+    <ul>
+      <li><strong>Formulaires</strong> : l'outil anti-robot Cloudflare Turnstile analyse quelques signaux techniques (adresse IP, type de navigateur) uniquement pour distinguer un humain d'un robot. Il sert à la sécurité du site et n'a pas besoin de consentement.</li>
+      <li><strong>Carte des points de vente</strong> : le fond de carte est chargé depuis les serveurs d'OpenStreetMap, qui reçoivent votre adresse IP comme pour toute page web. Aucun cookie n'est déposé.</li>
+    </ul>
+    <p>Si nous ajoutons un jour un outil qui nécessite votre accord, un bandeau vous permettra de l'accepter ou de le refuser aussi simplement.</p>
+
+    <h2>7. Vos droits</h2>
+    <p>Vous pouvez à tout moment demander l'accès à vos données, leur rectification, leur effacement, la limitation de leur traitement ou leur portabilité, et vous opposer à leur utilisation pour le suivi commercial. Écrivez à <a href={`mailto:${site.email}`}>{site.email}</a> ou par courrier à REPLACE, 86 rue aux Arènes, 57000 Metz. Nous répondons sous un mois.</p>
+    <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL : <a href="https://www.cnil.fr/fr/plaintes">www.cnil.fr</a>.</p>
+
+    <h2>8. Sécurité</h2>
+    <p>Le site est servi uniquement en HTTPS (connexion chiffrée). Il ne contient ni base de données ni espace d'administration en ligne. Les formulaires sont filtrés contre les robots et les envois malveillants avant d'être transmis par e-mail.</p>
+  </div></section>
+</Base>
