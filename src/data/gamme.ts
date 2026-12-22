@@ -52,13 +52,21 @@ export const gamme: Famille[] = [
 ];
 
 export const realisations = [
+  { image: '/images/realisation-passerelle.jpg', legende: 'Passerelle' },
+  { image: '/images/realisation-claustra-pergola.jpg', legende: 'Claustra sous pergola' },
+  { image: '/images/realisation-cloture-voie-verte.jpg', legende: 'Clôture le long d’une voie' },
+  { image: '/images/realisation-platelage-jardin.jpg', legende: 'Platelage de jardin' },
+  { image: '/images/realisation-cloture-maison.jpg', legende: 'Clôture' },
+  { image: '/images/realisation-claustra.jpg', legende: 'Claustra' },
+  { image: '/images/realisation-terrasse-pose.jpg', legende: 'Terrasse en cours de pose' },
+  { image: '/images/realisation-lambourdes.jpg', legende: 'Lambourdes' },
+  { image: '/images/realisation-cimetiere.jpg', legende: 'Aménagement de cimetière' },
+  { image: '/images/realisation-presentoirs-magasin.jpg', legende: 'Présentoirs en magasin' },
   { image: '/images/banc-serpentin.jpg', legende: 'Banc serpentin autour d’un arbre' },
   { image: '/images/banc-rond.jpg', legende: 'Banc circulaire dans un parc' },
   { image: '/images/salon-jardin.jpg', legende: 'Salon de jardin' },
   { image: '/images/table-pique-nique.jpg', legende: 'Table de pique-nique' },
   { image: '/images/banc-terrasse.jpg', legende: 'Banc sur terrasse' },
-  { image: '/images/vigne-tuteurs.jpg', legende: 'Tuteurs en vigne' },
-  { image: '/images/protection-plants.jpg', legende: 'Protection de jeunes plants' },
   { image: '/images/composteur.jpg', legende: 'Composteur' },
   { image: '/images/poubelle-bleue.jpg', legende: 'Corbeille' },
   { image: '/images/panneaux-routiers.jpg', legende: 'Signalisation routière' },

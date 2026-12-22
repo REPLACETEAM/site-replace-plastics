@@ -27,7 +27,18 @@ export const site = {
     'Trophées de la RSE Grand Est, économie circulaire - 2023',
     'Trophées Investir l\u2019Avenir, Caisse d\u2019Épargne Grand Est - 2023',
     'Lauréat Next Innov\u2019 de la BPALC, Grand Est - 2023',
-    'Solar Impulse Efficient Solution - 2022',
+    'Solar Impulse Efficient Solution - 2021',
   ],
   labels: ['Origine France Garantie (AFNOR Cert. 112452)', 'Sival Innovation, médaille d’or', 'ACV ISO 14040-14044', 'Cosmetic 360 Award 2026', 'Trophée Usine RSE 2025'],
+  // Logos affichés dans la section « Labels et récompenses ». Images dans public/images/labels/.
+  distinctions: [
+    { nom: 'Origine France Garantie', annee: 'AFNOR Cert. 112452', logo: '/images/labels/origine-france-garantie.jpg' },
+    { nom: 'Cosmetic 360 Award, Packaging & Packing', annee: '2026', logo: '/images/labels/cosmetic-360-2026.jpg' },
+    { nom: 'Trophée de l\u2019Usine RSE (L\u2019Usine Nouvelle)', annee: '2025', logo: '/images/labels/trophees-des-usines.png' },
+    { nom: 'Initiative Remarquable, Prix Innovation', annee: '2024', logo: '/images/labels/initiative-remarquable.png' },
+    { nom: 'Trophées de la RSE Grand Est, économie circulaire', annee: '2023', logo: '/images/labels/trophees-rse-grand-est.png' },
+    { nom: 'EY Start-up de l\u2019année (Grand Est)', annee: '2023', logo: '/images/labels/ey.png' },
+    { nom: 'France 2030 ADEME', annee: '2023', logo: '/images/labels/france-2030-ademe.png' },
+    { nom: 'Solar Impulse Efficient Solution Label', annee: '2021', logo: '/images/labels/solar-impulse.png' },
+  ],
 };

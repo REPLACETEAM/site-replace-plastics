@@ -1,0 +1,9 @@
+---
+// Grille des labels et récompenses avec logos (données : site.distinctions dans src/data/site.ts).
+import { site } from '../data/site';
+---
+<div class="distinctions">
+  {site.distinctions.map((d) => (
+    <figure><div class="logo"><img src={d.logo} alt={d.nom} loading="lazy" /></div><figcaption><strong>{d.annee}</strong><br />{d.nom}</figcaption></figure>
+  ))}
+</div>

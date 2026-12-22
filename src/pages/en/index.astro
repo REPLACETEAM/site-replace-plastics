@@ -1,4 +1,5 @@
 ---
+import Distinctions from '../../components/Distinctions.astro';
 import Base from '../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { site } from '../../data/site';
@@ -67,7 +68,7 @@ const chiffres = [
     <h2>REPLACE in figures</h2>
     <div class="grille">{chiffres.map(([v, l]) => (<div><div class="chiffre">{v}</div>{l}</div>))}</div>
     <h2 style="margin-top:40px">Labels and awards</h2>
-    <div class="labels">{site.labels.map((l) => <span>{l}</span>)}</div>
+    <Distinctions />
     <div class="actions"><a class="btn" href="/en/about/">About REPLACE</a></div>
   </div></section>
 </Base>

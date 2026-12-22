@@ -1,4 +1,5 @@
 ---
+import Distinctions from '../components/Distinctions.astro';
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { site } from '../data/site';
@@ -64,7 +65,7 @@ const actus = (await getCollection('actualites')).sort((a, b) => +b.data.date - 
       {site.chiffres.map((c) => (<div><div class="chiffre">{c.valeur}</div>{c.libelle}</div>))}
     </div>
     <h2 style="margin-top:40px">Labels et récompenses</h2>
-    <div class="labels">{site.labels.map((l) => <span>{l}</span>)}</div>
+    <Distinctions />
   </div></section>
 
   <section class="alt"><div class="wrap">

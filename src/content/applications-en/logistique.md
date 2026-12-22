@@ -1,7 +1,7 @@
 ---
 titre: Transport and logistics
 ordre: 2
-image: /images/palette.jpg
+image: /images/palette-profiles.jpg
 resume: Boards for assembled pallets, durable and 100% recyclable.
 usage_devis: Transport et logistique
 produits:
