@@ -2,6 +2,41 @@
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
 ---
-<Base titre="Mentions légales">
-  <section><div class="wrap"><h1>Mentions légales et confidentialité</h1><p class="note">À reprendre depuis la page actuelle du site avant la mise en ligne.</p><p>{site.nom}, {site.adresse}. Contact : {site.email}.</p></div></section>
+<Base titre="Mentions légales" description="Mentions légales du site REPLACE : éditeur, hébergeur, propriété intellectuelle.">
+  <section><div class="wrap legal">
+    <h1>Mentions légales</h1>
+
+    <h2>Éditeur du site</h2>
+    <p>
+      REPLACE, société par actions simplifiée (SAS) au capital de 84 264,00 €<br />
+      Siège social : Centre d'affaires Office Station, 86 rue aux Arènes, 57000 Metz<br />
+      Site de production : {site.adresse}<br />
+      RCS Metz B 878 596 246 · SIRET 878 596 246 00032<br />
+      TVA intracommunautaire : FR87878596246<br />
+      E-mail : <a href={`mailto:${site.email}`}>{site.email}</a> · Téléphone : {site.telephone}
+    </p>
+
+    <h2>Directeur de la publication</h2>
+    <p>Laurent Villemin</p>
+
+    <h2>Hébergement</h2>
+    <p>
+      Cloudflare, Inc.<br />
+      101 Townsend Street, San Francisco, CA 94107, États-Unis<br />
+      Téléphone : +1 888 993 5273 · <a href="https://www.cloudflare.com">www.cloudflare.com</a>
+    </p>
+
+    <h2>Propriété intellectuelle</h2>
+    <p>Les textes, photos, illustrations, logos et documents de ce site appartiennent à REPLACE, sauf mention contraire. Toute reproduction, même partielle, est interdite sans l'accord écrit préalable de REPLACE. Les contenus de tiers sont signalés avec leur source.</p>
+    <p>Fond de carte de la page « Où acheter » : © les contributeurs d'OpenStreetMap, sous licence ODbL.</p>
+
+    <h2>Données personnelles et cookies</h2>
+    <p>Ce site ne dépose aucun cookie publicitaire ni de mesure d'audience. Le traitement des données envoyées par les formulaires est décrit dans la <a href="/politique-de-confidentialite/">politique de confidentialité</a>.</p>
+
+    <h2>Responsabilité</h2>
+    <p>REPLACE veille à l'exactitude des informations publiées, sans pouvoir garantir qu'elles soient complètes ou à jour. Les caractéristiques techniques et les conditions de vente qui font foi sont celles des <a href={site.cgv}>conditions générales de vente</a> et des devis.</p>
+
+    <h2>Contact</h2>
+    <p>Pour toute question : <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  </div></section>
 </Base>

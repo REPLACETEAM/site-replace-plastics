@@ -36,13 +36,13 @@ const tel = `+33${site.telephone.replace(/ /g, '').slice(1)}`;
         <div class="wrap grille">
           <div><strong>REPLACE</strong><br />{site.adresse}<br /><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={`tel:${tel}`}>+33 {site.telephone.slice(1)}</a></div>
           <div><a href="/en/products/">Products</a><br /><a href="/en/applications/">Applications</a><br /><a href="/en/ppwr/">Cosmetics & PPWR</a><br /><a href={site.catalogue}>2026 catalogue (PDF, French)</a></div>
-          <div><a href="/mentions-legales/">Legal notice (French)</a><br /><a href={site.linkedin}>LinkedIn</a><br /><a href="/">Version française</a></div>
+          <div><a href="/mentions-legales/">Legal notice (French)</a><br /><a href="/politique-de-confidentialite/">Privacy policy (French)</a><br /><a href={site.linkedin}>LinkedIn</a><br /><a href="/">Version française</a></div>
         </div>
       ) : (
         <div class="wrap grille">
           <div><strong>REPLACE</strong><br />{site.adresse}<br /><a href={`mailto:${site.email}`}>{site.email}</a><br /><a href={`tel:${tel}`}>{site.telephone}</a></div>
           <div><a href="/produits/">Nos produits</a><br /><a href="/applications/">Applications</a><br /><a href="/ppwr/">Cosmétique et PPWR</a><br /><a href="/points-de-vente/">Où acheter</a><br /><a href="/devis/">Demander un devis</a><br /><a href={site.catalogue}>Catalogue 2026 (PDF)</a></div>
-          <div><a href="/devenir-partenaire/">Devenir partenaire</a><br /><a href={site.cgv}>CGV B2B et distributeurs</a><br /><a href="/mentions-legales/">Mentions légales</a><br /><a href={site.linkedin}>LinkedIn</a><br /><a href="/en/">English version</a></div>
+          <div><a href="/devenir-partenaire/">Devenir partenaire</a><br /><a href={site.cgv}>CGV B2B et distributeurs</a><br /><a href="/mentions-legales/">Mentions légales</a><br /><a href="/politique-de-confidentialite/">Confidentialité et cookies</a><br /><a href={site.linkedin}>LinkedIn</a><br /><a href="/en/">English version</a></div>
         </div>
       )}
     </footer>
