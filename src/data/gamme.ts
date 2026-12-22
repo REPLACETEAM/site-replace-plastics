@@ -62,6 +62,7 @@ export const realisations = [
   { image: '/images/realisation-lambourdes.jpg', legende: 'Lambourdes' },
   { image: '/images/realisation-cimetiere.jpg', legende: 'Aménagement de cimetière' },
   { image: '/images/realisation-presentoirs-magasin.jpg', legende: 'Présentoirs en magasin' },
+  { image: '/images/realisation-table-ecole-montage-ia.jpg', legende: 'Table de pique-nique dans une cour d’école (montage IA)' },
   { image: '/images/banc-serpentin.jpg', legende: 'Banc serpentin autour d’un arbre' },
   { image: '/images/banc-rond.jpg', legende: 'Banc circulaire dans un parc' },
   { image: '/images/salon-jardin.jpg', legende: 'Salon de jardin' },
