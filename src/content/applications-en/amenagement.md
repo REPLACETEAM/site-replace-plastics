@@ -19,7 +19,7 @@ galerie:
     legende: Serpentine bench around a tree
   - image: /images/table-pique-nique.jpg
     legende: Picnic table
-  - image: /images/composteur.jpg
+  - image: /images/composteur-sous-bois.jpg
     legende: Composter
 lien:
   texte: Full furniture range (French catalogue)

@@ -7,6 +7,10 @@ const produits = (await getCollection('produitsEn')).sort((a, b) => a.data.ordre
   <section><div class="wrap">
     <h1>Our products</h1>
     <p>All our profiles are made from 100% recycled circular composite, manufactured in France. Custom formats and colours on request.</p>
+    <div class="ofg">
+      <img src="/images/labels/origine-france-garantie.jpg" alt="Origine France Garantie, AFNOR Cert. 112452" width="120" height="120" />
+      <p><strong>REPLACE 100% recycled plastic profiles are certified Origine France Garantie</strong> (AFNOR Cert. 112452): French materials, French production and certified traceability.</p>
+    </div>
     <div class="grille">
       {produits.map((p) => (
         <a class="carte" href={`/en/products/${p.id}/`} style="text-decoration:none;color:inherit">

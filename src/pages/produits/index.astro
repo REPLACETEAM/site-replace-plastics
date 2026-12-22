@@ -7,6 +7,10 @@ const produits = (await getCollection('produits')).sort((a, b) => a.data.ordre -
   <section><div class="wrap">
     <h1>Nos produits</h1>
     <p>Tous nos profilés sont en composite circulaire 100 % recyclé, fabriqués en France. Formats et couleurs spécifiques sur demande.</p>
+    <div class="ofg">
+      <img src="/images/labels/origine-france-garantie.jpg" alt="Origine France Garantie, AFNOR Cert. 112452" width="120" height="120" />
+      <p><strong>Les profilés plastique 100 % recyclé REPLACE sont certifiés Origine France Garantie</strong> (AFNOR Cert. 112452) : des matières et une production françaises, une traçabilité certifiée.</p>
+    </div>
     <div class="grille">
       {produits.map((p) => (
         <a class="carte" href={`/produits/${p.id}/`} style="text-decoration:none;color:inherit">

@@ -30,7 +30,7 @@
   donnees.forEach((p) => { if (p.lat && p.lon) { L.marker([+p.lat, +p.lon]).bindPopup(`<strong>${esc(p.nom)}</strong><br>${esc(p.adresse)}`).addTo(carte); } else if (p.departement) { parDep[p.departement] = (parDep[p.departement] || 0) + 1; } });
   Object.entries(parDep).forEach(([d, n]) => {
     const c = departements[d]; if (!c) return;
-    L.circleMarker([c.lat, c.lon], { radius: 6 + n * 1.5, color: '#2f6b3a', fillOpacity: 0.5 })
+    L.circleMarker([c.lat, c.lon], { radius: 6 + n * 1.5, color: '#25365D', fillOpacity: 0.5 })
       .bindTooltip(`${esc(c.nom)} : ${n} point(s) de vente`).on('click', () => { document.getElementById('recherche').value = d; texte = d; affiche(); liste.scrollIntoView({ behavior: 'smooth' }); }).addTo(carte);
   });
 })();

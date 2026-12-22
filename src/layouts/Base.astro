@@ -25,6 +25,7 @@ const tel = `+33${site.telephone.replace(/ /g, '').slice(1)}`;
       <div class="wrap">
         <a href={en ? '/en/' : '/'}><img src={site.logo} alt="REPLACE" /></a>
         <nav>{nav.map(([href, texte]) => <a href={href}>{texte}</a>)}</nav>
+        <a class="catalogue" href={site.catalogue} download title={en ? 'Download the 2026 catalogue (PDF, French)' : 'Télécharger le catalogue 2026 (PDF)'}><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>{en ? 'Catalogue' : 'Catalogue'}</a>
         <a class="langue" href={autre} hreflang={en ? 'fr' : 'en'} lang={en ? 'fr' : 'en'} title={en ? 'Version française' : 'English version'}>{en ? 'FR' : 'EN'}</a>
         <a class="btn" href={en ? '/en/contact/' : '/devis/'}>{en ? 'Request a quote' : 'Demander un devis'}</a>
       </div>

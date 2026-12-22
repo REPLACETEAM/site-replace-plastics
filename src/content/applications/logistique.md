@@ -1,7 +1,7 @@
 ---
 titre: Transport et logistique
 ordre: 2
-image: /images/palette.jpg
+image: /images/palette-profiles.jpg
 resume: Planches pour palettes assemblées, durables et recyclables à 100 %.
 usage_devis: Transport et logistique
 produits:

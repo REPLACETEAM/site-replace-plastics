@@ -19,7 +19,7 @@ galerie:
     legende: Banc serpentin autour d'un arbre
   - image: /images/table-pique-nique.jpg
     legende: Table de pique-nique
-  - image: /images/composteur.jpg
+  - image: /images/composteur-sous-bois.jpg
     legende: Composteur
 lien:
   texte: Voir toute la gamme mobilier

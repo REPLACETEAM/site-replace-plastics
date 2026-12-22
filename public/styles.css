@@ -1,4 +1,4 @@
-:root{--vert:#2f6b3a;--vert-clair:#e8f1e9;--gris:#4a4f54;--gris-clair:#f4f5f6;--bord:#dfe2e5;--texte:#1d2124;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texte)}
+:root{--vert:#25365D;--vert-clair:#e9edf5;--rouge:#A71916;--gris:#4A4848;--gris-clair:#f4f5f6;--bord:#dfe2e5;--texte:#1d2124;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texte)}
 *{box-sizing:border-box}body{margin:0;line-height:1.55}
 a{color:var(--vert)}img{max-width:100%;height:auto}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
@@ -33,6 +33,17 @@ input,select,textarea{font:inherit;padding:10px;border:1px solid var(--bord);bor
 #carte{height:420px;border-radius:12px;margin-bottom:20px;border:1px solid var(--bord)}
 footer{background:var(--gris);color:#fff;padding:40px 0;font-size:14px}footer a{color:#fff}
 .note{background:#fff8e1;border:1px solid #f0d98a;padding:10px 14px;border-radius:8px;font-size:14px}
+.catalogue{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;text-decoration:none;color:var(--vert);border:1.5px solid var(--vert);border-radius:8px;padding:7px 12px;white-space:nowrap}
+.catalogue:hover{background:var(--vert);color:#fff}
+.distinctions{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.distinctions figure{margin:0;background:#fff;border:1px solid var(--bord);border-radius:12px;padding:14px;text-align:center;font-size:14px}
+.distinctions .logo{height:96px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.distinctions img{max-height:96px;max-width:100%;object-fit:contain}
+.distinctions strong{color:var(--rouge)}
+.ofg{display:flex;gap:20px;align-items:center;background:var(--vert-clair);border-radius:12px;padding:16px 20px;margin:20px 0 28px}
+.ofg img{flex:none;border-radius:6px}.ofg p{margin:0}
+.ofg-mini{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}.ofg-mini img{border-radius:4px}
+@media(max-width:1180px){body header.top .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;gap:12px}body header.top nav{order:3;width:100%;margin-left:0;overflow-x:auto}body header.top .catalogue{margin-left:auto}body header.top .langue{margin-left:0}}
 @media(max-width:720px){nav{display:none}.deux{grid-template-columns:1fr}}
 .galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .galerie figure{margin:0}.galerie img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
