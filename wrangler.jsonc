@@ -2,6 +2,8 @@
   "name": "site-replace-plastics",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
+  // Bloc requis par Cloudflare pour créer un lien d'aperçu à chaque pull request.
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
