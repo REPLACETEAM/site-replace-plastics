@@ -10,7 +10,7 @@ export const site = {
   logo: 'https://replace-plastics.com/wp-content/uploads/2023/09/1.png',
   // Clé publique (« site key ») de Cloudflare Turnstile, l'anti-robot des formulaires. Vide = Turnstile désactivé.
   // La clé secrète correspondante se met dans Cloudflare, variable TURNSTILE_SECRET (jamais ici).
-  turnstileSiteKey: '',
+  turnstileSiteKey: '0x4AAAAAAG8DlD6lqq5L8bdt',
   linkedin: 'https://www.linkedin.com/company/replace-plastics/',
   cgv: 'https://replace-plastics.com/wp-content/uploads/2026/04/CGV-REPLACE-B-to-B-et-Distributeurs-v2026.pdf',
   chiffres: [
